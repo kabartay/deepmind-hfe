@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==8.4.2
+ruff==0.14.0
+mypy==2.4.1
+types-PyYAML
+# Kaggle Benchmarks SDK, for the remote route (openspec add-remote-screen); not imported by hfe26
+kaggle-benchmarks==0.6.3

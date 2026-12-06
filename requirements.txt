@@ -1,0 +1,3 @@
+# runtime of hfe26 (pinned)
+pyyaml==6.0.3
+pillow==12.0.0

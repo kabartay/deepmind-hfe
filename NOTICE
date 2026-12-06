@@ -1,0 +1,10 @@
+hfe26
+Copyright 2026 Mukharbek Organokov
+
+This product includes material adapted from the Humanity's First Exam (HFE) public dataset
+(https://www.kaggle.com/datasets/deepmind/hfe-public), Copyright Google DeepMind, licensed under
+Creative Commons Attribution 4.0 International (CC-BY-4.0):
+
+- hfe26/adapters/judge.py: the equivalence-judge prompt, copied verbatim from tasks/*/tests/grade.py.
+- hfe26/adapters/proxy.py and hfe26/adapters/images.py: request payloads, stream handling and the
+  Anthropic image re-encoding, adapted from agent/agent.py.

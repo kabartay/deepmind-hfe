@@ -1,0 +1,63 @@
+# Design log
+
+Every decision and result, failures included. Rules: [COMPETITION.md](COMPETITION.md); benchmark facts:
+[DATA.md](DATA.md); rulings: [FORUM.md](FORUM.md); commands: [PIPELINES.md](PIPELINES.md). Labels:
+MEASURED (run name), ESTIMATED (basis), or a quoted source. Candidate prompts are referred to by id only.
+
+## 1. Problem
+
+Write 2 tasks that (a) most adults answer correctly in 1-2 minutes with pen and paper, (b) Gemini 4
+Hydrogen, Claude Sonnet 5.5 and GPT-6.2 Sol fail, (c) keep failing when reworded or re-imaged, and (d)
+resemble nothing public or submitted by others. Human reviewers judge only the 2 selected tasks, on all
+four criteria. The time limit is 2026-12-15 23:59 UTC, 9 days from the start.
+
+Two constraints shape the plan:
+
+- **The strongest sandbox model is strong.** GPT-6.2 Sol has family pass^4 of 0.875 on the HFE holdout
+  (DATA.md), so most simple ideas will be solved by at least one model. We need many cheap attempts and
+  a fast way to discard ideas.
+- **Rejection is by humans.** A 3/3 that is ambiguous, tricky, AI-imaged or near a known prompt is
+  worthless. Quality control (lint, human check, reading every response) matters as much as the fail
+  count.
+
+## 2. Plan
+
+| Step | Where | Status |
+|---|---|---|
+| Repo, rules, forum, data facts, local screen | openspec `establish-screening-pipeline` | done 2026-12-06 |
+| Owner joins the competition | SUBMISSION.md step 1 | open (owner) |
+| Idea backlog by failure mode | IDEAS.md | first version 2026-12-06 |
+| Image tooling: scripted drawings with an exact answer key | openspec `add-drawn-images` (to propose) | open |
+| Remote screen on the sandbox models via Kaggle benchmark tasks | openspec `add-remote-screen` (proposed) | needs owner yes (D4) |
+| Draft 6-10 candidate families, lint, local screen | `candidates/` | open |
+| Human checks, sandbox submissions, read responses | owner, SUBMISSION.md | open |
+| Select 2 finals | owner, by 2026-12-15 | open |
+
+## 3. Decisions
+
+| # | Date | Decision | Why | Evidence |
+|---|---|---|---|---|
+| D1 | 2026-12-06 | One private repository: tools (`hfe26`), docs and candidate families together. Candidates are committed (history is the record of what was tried) and the repo is never made public while they exist. `data/`, `refs/`, `runs/`, `.env` are not committed | organisers forbid publishing candidates; competition data may not be redistributed (Rules B.4); runs hold full model responses | announcement 761649; Rules B.4 |
+| D2 | 2026-12-06 | The Kaggle sandbox is the only evidence that counts for submission; our screens are filters that save sandbox quota and test reproducibility on variants | only the sandbox runs the three target models through the official route; the sandbox has daily spend and rate limits | 761649 reply; 761747 |
+| D3 | 2026-12-06 | Screen like the official protocol: 6 single-turn draws per prompt, temperature 1.0 (GenAI), effort `high`, the official judge prompt verbatim. Our fail rule: a model fails a prompt when at most half its graded draws are correct; refusals count as wrong but are reported (a refusal is a rejection reason); errors are excluded | matches what the benchmark measures (consistency), not single lucky draws | `hfe26/domain/metrics.py`; DATA.md protocol |
+| D4 | 2026-12-06 | Local screen on the model proxy key from `kaggle benchmarks init`. It reaches 8 weaker models, not the sandbox three, and not the official judge; the local judge is `gemini-3-flash-preview`. A local **pass** (models solve it) drops the idea; a local **fail** only promotes it to the sandbox or remote screen. Remote screening on the exact models is possible with `kaggle benchmarks tasks push/run` (38 models), but it creates tasks on the owner's account and uses quota: proposed as `add-remote-screen`, needs owner yes | measured access list (DATA.md); a weaker model solving a task predicts the stronger ones do too, the converse does not hold | `kaggle benchmarks init` output 2026-12-06 |
+| D5 | 2026-12-06 | Selection rule: the 2 finals test different skills (ideally different macro categories); prefer 3/3 with a clean human check over 3/3 with doubts; a 2/3 with a strong human check beats a fragile 3/3 | judges review all four criteria; near-duplicates are down-weighted; a clearly broken 3/3 is rejected | 762531, 761747; Evaluation page |
+| D6 | 2026-12-06 | Relatability evidence: every finalist is answered by at least 4 people who have not seen it, timed, without tools; at least 3 must be right. Recorded in `human_check` | criterion 1 is phrased exactly as "3 of 4 random adults" | Evaluation page |
+| D7 | 2026-12-06 | Images are own photos or drawn by our scripts; no AI-generated images. Each image variant gets its own image | AI-image artefacts are a named rejection reason; the public split never reuses an image within a family | What gets rejected; DATA.md |
+| D8 | 2026-12-06 | Ideas start from images and fresh everyday situations, not classic text traps | organisers: text traps "are getting solved", the strongest submissions use images; visual perception drives 74% of errors | Examples page; 761649 |
+
+## 4. Results
+
+Screening runs (`python -m hfe26 screen`) and sandbox submissions, newest first. Cells:
+correct/graded draws per model.
+
+| Date | Candidate | Run / route | Models | Result | Notes |
+|---|---|---|---|---|---|
+| | | | | | no runs yet |
+
+## 5. Open questions
+
+- Does the local proxy key draw on the same daily quota as the sandbox? Unknown; ask on the forum or
+  measure (the owner sees the sandbox limit). Until known, local screens stay small (`--models quick`,
+  `--draws 2` on the seed first).
+- Is the sandbox's "model failed" one draw or several? Unknown; the official protocol uses 6.

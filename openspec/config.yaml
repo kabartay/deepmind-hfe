@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  ## Project
+
+  Personal entry to the Kaggle crowdsourcing hackathon "Humanity's First Exam Tasks" (Google DeepMind):
+  write 2 short text or image tasks that adults solve in 1-2 minutes but frontier models fail, submitted in
+  the Kaggle sandbox (Gemini 4 Hydrogen, Claude Sonnet 5.5, GPT-6.2 Sol) and judged by humans on
+  Relatability, Fundamental logic, Reproducibility and Uniqueness. Deadline 2026-12-15 23:59 UTC. The code
+  (`hfe26`) only supports task development: lint and screening on the Kaggle model proxy.
+
+  ## Where the truth lives
+
+  - `openspec/specs/<capability>/spec.md`: what the tools do NOW.
+  - `openspec/changes/<slug>/`: work intended or in progress; `changes/archive/`: landed or rejected.
+  - `docs/DESIGN.md`: decisions and every screening or sandbox result.
+  - `docs/COMPETITION.md`, `docs/FORUM.md`, `docs/DATA.md`: rules, rulings, benchmark facts.
+
+  ## Rules every change follows
+
+  - Layer rule (domain <- application <- adapters <- interfaces), tests/test_architecture.py.
+  - Candidate prompts, images and answers never leave the private repo and the Kaggle sandbox.
+  - Model calls run on the owner's Kaggle quota: the proposal states the call count; the owner says yes.
+
+rules:
+  proposal:
+    - "Include: Why, What Changes, Non-goals, Falsified by, Cost (model calls, quota, hours)."
+  tasks:
+    - Each task names the command that verifies it; tick a task only with the result written next to it.
+    - The last task group updates docs/ (DESIGN.md always; ARCHITECTURE.md if layers, ports or settings change).
+  specs:
+    - Requirements describe observable behaviour (commands, files written, numbers reported), not code structure.

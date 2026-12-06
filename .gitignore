@@ -1,0 +1,18 @@
+# public split (CC-BY-4.0) and organiser pages: local reference only (python -m hfe26 fetch-public)
+/data/
+/refs/
+# raw screening draws: full model responses, large; summaries go to candidates/<id>/SCREENS.md
+/runs/
+# model proxy credentials written by `kaggle benchmarks init`
+.env
+*.env
+example_task.py
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.DS_Store
+.claude/

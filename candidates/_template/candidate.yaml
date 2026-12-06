@@ -1,0 +1,21 @@
+# Copy this folder to candidates/<short-id>/ and fill it in. Format: candidates/README.md.
+category: Object Counting (Vision)        # one of the 20 subcategories (docs/DATA.md)
+skill: count small identical objects in a cluttered photo   # the ONE basic skill tested
+status: draft                             # draft | screened | submitted | final | dropped
+human_check: ""                           # e.g. "4/4 adults correct, 35-70 s, no tools (2026-12-07)"
+tags: [image]
+notes: |
+  Where the idea came from, why models should fail, how the image was made (own photo or
+  scripts/draw_*.py; never AI-generated), sandbox results with dates.
+prompts:
+  # seed first; variants change surface details only (names, objects, numbers, the image)
+  - name: seed
+    text: How many paper clips are in the photo? Answer with the number only.
+    image: seed.png                       # relative to this folder; at most one per prompt
+    answer: "7"                           # exact value ...
+  - name: v1
+    text: How many paper clips are on the desk? Answer with the number only.
+    image: v1.png
+    answer:                               # ... or a rubric that says what is wrong
+      kind: rubric
+      text: Must give 9. Any other number is incorrect.

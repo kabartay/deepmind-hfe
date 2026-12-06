@@ -1,0 +1,19 @@
+# Model sets for `python -m hfe26 screen --models <set>` (docs/DESIGN.md D4).
+sets:
+  # The Kaggle sandbox's three models ("Submit a task", 2026-11-24 announcement). The local proxy key
+  # does NOT reach them (checked 2026-12-06); kept for the remote route (openspec add-remote-screen).
+  sandbox:
+    - google/gemini-4-hydrogen
+    - anthropic/claude-sonnet-5-5-default
+    - gpt-6.2-sol
+  # Reachable with the key from `kaggle benchmarks init` (LLMS_AVAILABLE, 2026-12-06): one per family.
+  local:
+    - google/gemini-3-flash-preview
+    - anthropic/claude-sonnet-5@default
+    - openai/gpt-5.4-nano-2026-03-17
+  # The strongest reachable model only: the cheapest first check of an idea.
+  quick:
+    - anthropic/claude-sonnet-5@default
+# Official judge is google/gemini-3.1-pro-preview (T=0, seed 0); not reachable with the local key, so
+# the local default is the proxy's own default judge. Judge verdicts are spot-checked by hand.
+judge: google/gemini-3-flash-preview
