@@ -1,0 +1,93 @@
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+from scripts import draw as cli
+from scripts.drawings import geometry, pointer, rings, strings
+
+KITES = strings.StringsSpec(
+    strings.Scene.KITES, ("Anna", "Ben", "Mia", "Leo"), ("red", "blue", "green", "yellow"), "red"
+)
+
+
+def digest(image: object) -> str:
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")  # type: ignore[attr-defined]
+    return hashlib.sha256(buffer.getvalue()).hexdigest()
+
+
+class TestGeometry:
+    def test_crossing_of_an_x(self) -> None:
+        a = [(0.0, float(i)) for i in range(11)]
+        assert geometry.crossings([(-5.0, 0.0), (5.0, 10.0)], [(5.0, 0.0), (-5.0, 10.0)]) == [(0.0, 5.0)]
+        assert len(geometry.crossings(a, [(-5.0, 2.5), (5.0, 2.5)])) == 1
+        assert geometry.crossings(a, [(1.0, 0.0), (1.0, 10.0)]) == []
+
+    def test_close_run_and_angle(self) -> None:
+        a = [(0.0, float(i)) for i in range(101)]
+        parallel = [(3.0, float(i)) for i in range(101)]
+        assert geometry.longest_close_run(a, parallel, 5) == pytest.approx(100)
+        assert geometry.longest_close_run(a, [(50.0, float(i)) for i in range(101)], 5) == 0
+        assert geometry.crossing_angle(
+            [(0.0, 0.0), (0.0, 10.0)], [(-5.0, 5.0), (5.0, 5.0)], (0.0, 5.0)
+        ) == pytest.approx(90)
+
+    def test_nearest_with_radius(self) -> None:
+        line = [(0.0, float(i)) for i in range(10)]
+        assert geometry.nearest((3.0, 4.0), line) == pytest.approx(3)
+        assert math.isinf(geometry.nearest((3.0, 40.0), line, radius=5))
+
+
+class TestStrings:
+    def test_reproducible_and_key_matches_permutation(self) -> None:
+        a, b = strings.draw(KITES, 1), strings.draw(KITES, 1)
+        assert digest(a.image) == digest(b.image) and a.answer == b.answer and a.seed == b.seed
+        tied, lines, anchors, _, _ = strings.layout(KITES, a.seed)
+        holder = tied.index(KITES.colours.index("red"))
+        assert a.answer == KITES.names[holder]
+        assert lines[holder][-1] == pytest.approx(anchors[KITES.colours.index("red")])
+        assert abs(holder - KITES.colours.index("red")) >= 2
+
+    def test_checks_hold(self) -> None:
+        d = strings.draw(KITES, 5)
+        assert d.checks["crossings_on_target"] >= 3
+        assert d.checks["min_crossing_deg"] >= strings.MIN_CROSSING_DEG
+        assert d.checks["longest_side_by_side_px"] <= strings.MAX_CLOSE_RUN_PX
+
+    def test_bad_spec(self) -> None:
+        with pytest.raises(ValueError):
+            strings.StringsSpec(strings.Scene.KITES, ("A", "B", "C"), ("red", "blue", "green"), "pink")
+
+
+class TestRings:
+    def test_count_is_answer_and_pairs_legible(self) -> None:
+        spec = rings.RingsSpec(9, min_overlapping=6)
+        d = rings.draw(spec, 3)
+        circles, _, _ = rings.layout(spec, d.seed)
+        assert d.answer == "9" and len(circles) == 9
+        assert all(rings._pair_ok(a, b)[0] for i, a in enumerate(circles) for b in circles[i + 1 :])
+        assert d.checks["rings_crossing_another"] >= 6
+        assert digest(d.image) == digest(rings.draw(spec, 3).image)
+
+
+class TestPointer:
+    def test_arrow_ends_on_target_inside_row(self) -> None:
+        spec = pointer.PointerSpec(("2", "4", "6", "8", "10", "12", "14"))
+        d = pointer.draw(spec, 4)
+        target, note, curve, checks, _ = pointer.layout(spec, d.seed)
+        xs = pointer._house_x(len(spec.numbers))
+        assert d.answer == spec.numbers[target] and 0 < target < len(xs) - 1
+        assert curve[-1][0] == pytest.approx(xs[target])
+        assert checks["arrow_hangs_over"] != d.answer and abs(target - note) >= 2
+
+
+def test_cli_writes_image_and_prints_key(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    out = tmp_path / "x.png"
+    assert cli.main(["rings", "--count", "5", "--seed", "2", "--out", str(out)]) == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert out.is_file() and printed["answer"] == "5" and "--count 5" in printed["command"]
+    assert cli.main(["rings", "--count", "50", "--out", str(out)]) == 2

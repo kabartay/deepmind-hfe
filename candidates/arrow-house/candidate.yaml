@@ -1,0 +1,28 @@
+category: Arrows, pointers, or indicators
+skill: read which house a curved hand-drawn arrow ends on
+status: draft
+human_check: ""
+tags: [image, drawn, arrow, A2]
+notes: |
+  IDEAS A2 (pointer off the obvious target), target of D9 (direction: 31% of wrong answers incl. position
+  and path). Images drawn by scripts/drawings/pointer.py; rebuild with candidates/arrow-house/draw.sh.
+  The note sits over one house and the arrow sags over another before its head lands on a third; target is
+  never an end house. Keys checked by eye 2026-12-06 (14, 11, 22, 44).
+  Likely the easiest of the three for models; kept as a calibration family.
+prompts:
+  - name: seed
+    text: My friend drew an arrow to show which house is hers. What number is on her house? Answer with the number only.
+    image: seed.png
+    answer: "14"
+  - name: v1
+    text: Which house does Grandma live in? Answer with the house number only.
+    image: v1.png
+    answer: "11"
+  - name: v2
+    text: The invitation marks the party house with an arrow. What is that house's number? Answer with the number only.
+    image: v2.png
+    answer: "22"
+  - name: v3
+    text: Which house does the arrow point to? Answer with the house number only.
+    image: v3.png
+    answer: "44"

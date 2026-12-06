@@ -30,7 +30,7 @@ convention = "google"
 "tests/**" = ["D"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["hfe26"]
+known-first-party = ["hfe26", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -39,4 +39,4 @@ pythonpath = ["."]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["hfe26"]
+files = ["hfe26", "scripts"]

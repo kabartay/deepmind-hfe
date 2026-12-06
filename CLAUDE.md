@@ -42,8 +42,10 @@ included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (
   checks and selects the 2 finals. Ask before any of these; never act on Kaggle in the owner's name.
 - Ideas may be drafted with AI help; the submitted task must be the owner's own original work (rules
   C.14) and every answer key is verified by a person.
-- Images are the owner's photos or drawn by our scripts (`scripts/draw_*.py`), never AI-generated
-  ("What gets rejected": warped details, stray text).
+- Images are the owner's photos or drawn by our scripts (`python -m scripts.draw`, generators in
+  `scripts/drawings/`; each family keeps a `draw.sh` that rebuilds its images), never AI-generated
+  ("What gets rejected": warped details, stray text). Every drawn image is looked at by eye and its key
+  traced by hand before screening.
 
 ## Model calls
 
@@ -61,8 +63,8 @@ included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (
 
 - Python 3.12 in `.venv` (`uv pip install --python .venv/bin/python -r requirements-dev.txt`). Run tools
   with `.venv/bin/python`.
-- Gates before every commit: `.venv/bin/python -m pytest -q`; `.venv/bin/ruff check hfe26 tests` and
-  `.venv/bin/ruff format --check hfe26 tests`; `.venv/bin/mypy` (strict).
+- Gates before every commit: `.venv/bin/python -m pytest -q`; `.venv/bin/ruff check hfe26 scripts tests`
+  and `.venv/bin/ruff format --check hfe26 scripts tests`; `.venv/bin/mypy` (strict, `hfe26` and `scripts`).
 - Clean architecture: `hfe26` domain <- application <- adapters <- interfaces, enforced by
   `tests/test_architecture.py`. New behaviour enters through a port; wiring only in
   `hfe26/interfaces/compose.py`. Type hints and Google-style docstrings on every public item, SPDX

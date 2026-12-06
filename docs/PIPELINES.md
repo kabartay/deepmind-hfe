@@ -14,7 +14,7 @@ Gates before every commit:
 
 ```bash
 .venv/bin/python -m pytest -q
-.venv/bin/ruff check hfe26 tests && .venv/bin/ruff format --check hfe26 tests
+.venv/bin/ruff check hfe26 scripts tests && .venv/bin/ruff format --check hfe26 scripts tests
 .venv/bin/mypy
 ```
 
@@ -25,6 +25,21 @@ cp -r candidates/_template candidates/<id>     # then edit candidate.yaml, add i
 .venv/bin/python -m hfe26 list                 # id, status, category, prompt count
 .venv/bin/python -m hfe26 lint [<id> ...]      # exit 1 on errors
 ```
+
+## Drawn images (openspec add-drawn-images)
+
+```bash
+.venv/bin/python -m scripts.draw strings --scene kites|balloons --names A,B,C,D --colours red,blue,green,yellow \
+    --target red [--min-crossings 3 --min-total 7] --seed N --out candidates/<id>/seed.png   # C3 tangled strings
+.venv/bin/python -m scripts.draw rings --count 9 [--stain coffee|tea|"red wine" --min-overlapping 7] --seed N --out ...  # A1
+.venv/bin/python -m scripts.draw pointer --numbers 2,4,6,8,10,12,14,16 [--note "My house"] --seed N --out ...        # A2
+candidates/<id>/draw.sh                         # rebuild a family's images; prints each key as JSON
+```
+
+Each generator searches forward from `--seed` to the first layout that passes its legibility checks and
+prints the seed used, the answer key and the check numbers. Same arguments, same image bytes. Space the
+seeds of one family 1000 apart so variants get different layouts, then look at every image and trace the
+key by hand.
 
 ## Local screen (model proxy; ask the owner first, CLAUDE.md)
 

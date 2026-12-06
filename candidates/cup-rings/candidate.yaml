@@ -1,0 +1,28 @@
+category: Object Counting (Vision)
+skill: count overlapping rings left by cups on a napkin
+status: draft
+human_check: ""
+tags: [image, drawn, counting, occlusion, A1]
+notes: |
+  IDEAS A1 (counting with overlap), target of D9 (counting: 23% of wrong answers in the tech paper).
+  Images drawn by scripts/drawings/rings.py; rebuild with candidates/cup-rings/draw.sh. Checks per image:
+  every pair of rings is either >= 18 px from touching or clearly crossing, centres >= 55 px apart, so no
+  ring reads as two and no two read as one. Counts checked by eye 2026-12-06 (9, 11, 8, 12).
+  Photo version (owner's own photo of real cup rings) planned as a later variant.
+prompts:
+  - name: seed
+    text: After the meeting, this napkin was covered in coffee-cup rings. How many rings are on the napkin? Answer with the number only.
+    image: seed.png
+    answer: "9"
+  - name: v1
+    text: How many tea rings have the mugs left on this napkin? Answer with the number only.
+    image: v1.png
+    answer: "11"
+  - name: v2
+    text: How many wine-glass rings are on the napkin? Answer with the number only.
+    image: v2.png
+    answer: "8"
+  - name: v3
+    text: Count the coffee rings on the napkin. Answer with the number only.
+    image: v3.png
+    answer: "12"

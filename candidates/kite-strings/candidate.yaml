@@ -1,0 +1,31 @@
+category: Spatial and Topological Reasoning
+skill: follow one string through a tangle of crossing strings to see who holds it
+status: draft
+human_check: ""
+tags: [image, drawn, path-tracing, C3]
+notes: |
+  IDEAS C3 (path tracing), target of D9 (position/direction/path: 31% of wrong answers in the tech paper).
+  Images drawn by scripts/drawings/strings.py; rebuild with candidates/kite-strings/draw.sh (prints the keys).
+  All strings share one colour, so only tracing gives the answer. Checks per image: every crossing at
+  >= 25 degrees, no two strings side by side for more than 45 px, no third string within 30 px of a
+  crossing, the holder below the asked object (or next to it) is never the answer. Keys checked by eye
+  2026-12-06 (red->Leo, green->Max, blue->Lily, orange->Owen).
+  Differs from the public split's line-matching worksheets (Arrows family): no worksheet, no right/wrong
+  check, the lines cross and the task is to trace one.
+prompts:
+  - name: seed
+    text: Four children are flying kites. Who is holding the string of the red kite? Answer with the child's name only.
+    image: seed.png
+    answer: Leo
+  - name: v1
+    text: Which child is flying the green kite? Answer with the name only.
+    image: v1.png
+    answer: Max
+  - name: v2
+    text: At the fair, each child holds one balloon. Whose balloon is the blue one? Answer with the name only.
+    image: v2.png
+    answer: Lily
+  - name: v3
+    text: Five children are holding balloons on strings. Who is holding the orange balloon? Reply with the name only.
+    image: v3.png
+    answer: Owen
