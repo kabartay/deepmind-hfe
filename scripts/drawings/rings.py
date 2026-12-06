@@ -23,6 +23,8 @@ TANGENT_GAP_PX = 18.0
 #: Circles whose centres are closer than this look like one thick ring.
 MIN_CENTRE_PX = 55.0
 MAX_ATTEMPTS = 20000
+#: Most rings a napkin can take legibly at the smallest sensible radius.
+MAX_RINGS = 30
 
 STAINS: dict[str, tuple[int, int, int, int]] = {
     "coffee": (120, 72, 38, 175),
@@ -48,8 +50,10 @@ class RingsSpec:
     min_overlapping: int = 0
 
     def __post_init__(self) -> None:
-        if not 2 <= self.count <= 20 or self.stain not in STAINS:
-            raise ValueError(f"count 2-20 and stain among {sorted(STAINS)}")
+        if not 2 <= self.count <= MAX_RINGS or self.stain not in STAINS:
+            raise ValueError(f"count 2-{MAX_RINGS} and stain among {sorted(STAINS)}")
+        if not 0 < self.radius[0] <= self.radius[1]:
+            raise ValueError("radius must be (smallest, largest) with 0 < smallest <= largest")
 
 
 def _pair_ok(a: tuple[float, float, float], b: tuple[float, float, float]) -> tuple[bool, bool]:

@@ -10,4 +10,4 @@
 ## 3. Docs
 
 - [x] 3.1 DESIGN.md (D10, results), PIPELINES.md, ARCHITECTURE.md 2026-12-06
-- [ ] 3.2 First image family run remotely (confirms `images.from_base64` reaches all three models). Verify: `python -m hfe26 remote <image-id> --prompts seed --draws 1`
+- [x] 3.2 First image family run remotely (confirms `images.from_base64` reaches all three models). Verify: `python -m hfe26 remote <image-id> --prompts seed --draws 1`

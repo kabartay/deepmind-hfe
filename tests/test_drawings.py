@@ -91,3 +91,35 @@ def test_cli_writes_image_and_prints_key(tmp_path: Path, capsys: pytest.CaptureF
     printed = json.loads(capsys.readouterr().out)
     assert out.is_file() and printed["answer"] == "5" and "--count 5" in printed["command"]
     assert cli.main(["rings", "--count", "50", "--out", str(out)]) == 2
+
+
+class TestBraid:
+    SPEC = strings.StringsSpec(
+        strings.Scene.KITES,
+        ("Anna", "Ben", "Mia", "Leo", "Sara", "Tom"),
+        ("red", "blue", "green", "yellow", "purple", "orange"),
+        "blue",
+        min_crossings=5,
+        min_total=12,
+        braid_levels=8,
+    )
+
+    def test_key_from_lanes_and_dense(self) -> None:
+        d = strings.draw(self.SPEC, 2000)
+        tied, lines, anchors, checks, _ = strings.layout(self.SPEC, d.seed)
+        holder = tied.index(1)
+        assert d.answer == self.SPEC.names[holder] and abs(holder - 1) >= 2
+        assert lines[holder][-1] == pytest.approx(anchors[1])
+        assert sorted(tied) == list(range(6))
+        assert checks["crossings_total"] >= 12 and checks["crossings_on_target"] >= 5
+        assert checks["min_crossing_deg"] >= strings.MIN_CROSSING_DEG
+        assert checks["longest_side_by_side_px"] <= strings.BRAID_MAX_CLOSE_RUN_PX
+
+
+def test_committed_balloon_image_rebuilds_byte_for_byte(tmp_path: Path) -> None:
+    """Generator changes must not silently alter images already screened (candidates/kite-strings/v2.png)."""
+    committed = Path(__file__).resolve().parents[1] / "candidates" / "kite-strings" / "v2.png"
+    out = tmp_path / "v2.png"
+    args = ["strings", "--scene", "balloons", "--names", "Lily,Sam,Nora,Jack", "--colours", "yellow,red,blue,green"]
+    assert cli.main([*args, "--target", "blue", "--seed", "3000", "--out", str(out)]) == 0
+    assert out.read_bytes() == committed.read_bytes()

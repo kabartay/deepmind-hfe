@@ -57,6 +57,11 @@ correct/graded draws per model.
 
 | Date | Candidate | Run / route | Models | Result | Notes |
 |---|---|---|---|---|---|
+| 2026-12-06 | arrow-house (drawn, A2) | `20261206T204926Z-arrow-house-kaggle` (remote, effort high, 4 prompts x 2 draws) | gemini-4-hydrogen, claude-sonnet-5-5-default, gpt-6.2-sol; official judge | 24/24 correct (MEASURED) | dropped |
+| 2026-12-06 | cup-rings (drawn, A1, 8-12 rings) | `20261206T204926Z-cup-rings-kaggle` (same) | same | 24/24 correct (MEASURED) | dropped; dense ladder `cup-rings-dense` |
+| 2026-12-06 | kite-strings (drawn, C3, 4-5 strings, 7-9 crossings) | `20261206T204926Z-kite-strings-kaggle` (same) | same | 23/24 correct; Sonnet 5.5 1/2 on v1 (MEASURED) | dropped; braid ladder `kite-braid`. Lesson: clean, sparse drawings are read correctly; Hydrogen spends 600-3,800 output tokens per answer, Sol 4-85 |
+| 2026-12-06 | kite-braid (drawn ladder, C3: 5-7 strings, 8-18 crossings) | `20261206T214351Z-kite-braid-kaggle` (remote, effort high, 4 prompts x 2 draws) | same | 23/24 correct; Sonnet 5.5 0/2 on v2 (6 strings, 16 crossings; answered a neighbour) (MEASURED) | dropped |
+| 2026-12-06 | cup-rings-dense (drawn ladder, A1: 15, 18, 22, 26 rings) | `20261206T214351Z-cup-rings-dense-kaggle` (same) | same | 24/24 correct (MEASURED) | dropped. Lesson: density alone does not break the sandbox models on clean synthetic drawings; drawn images move to second place behind the owner's photos and text tasks |
 | 2026-12-06 | public check (same prompt) | `20261206T183015Z-_local-check-kaggle` (remote, effort high) | gemini-4-hydrogen, claude-sonnet-5-5-default, gpt-6.2-sol, 1 draw each; official judge | 1/1 correct on all three (MEASURED); output tokens 383 / 279 / 66 | plumbing check of the remote route; no reasoning traces returned (open question 3) |
 | 2026-12-06 | public check (public split, Spatial and Topological Reasoning seed; local only, gitignored) | `20261206T182310Z-_local-check-proxy` | anthropic/claude-sonnet-5@default, 1 draw; judge gemini-3-flash-preview | 1/1 correct (MEASURED); 29 input / 556 output tokens | plumbing check: proxy URL layout, adaptive thinking and judge reply all work; answer and verdict checked by hand |
 

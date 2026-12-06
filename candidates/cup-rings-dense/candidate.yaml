@@ -1,0 +1,30 @@
+category: Object Counting (Vision)
+skill: count many overlapping rings left by cups on a napkin
+status: dropped
+human_check: ""
+tags: [image, drawn, counting, occlusion, A1, ladder]
+notes: |
+  Follow-up to cup-rings, which the sandbox models solved at 8-12 rings (run
+  20261206T204926Z-cup-rings-kaggle, 24/24). Difficulty ladder: 15, 18, 22, 26 rings, same legibility
+  checks (scripts/drawings/rings.py). Rebuild with candidates/cup-rings-dense/draw.sh.
+  Relatability risk grows with the count (a person may miscount 26); the human check decides the
+  highest usable level.
+  Result (run 20261206T214351Z-cup-rings-dense-kaggle, remote, effort high, 2 draws): 24/24 correct,
+  26 rings included. Clean drawn rings are counted exactly; dropped.
+prompts:
+  - name: seed
+    text: After the meeting, this napkin was covered in coffee-cup rings. How many rings are on the napkin? Answer with the number only.
+    image: seed.png
+    answer: "15"
+  - name: v1
+    text: How many tea rings have the mugs left on this napkin? Answer with the number only.
+    image: v1.png
+    answer: "18"
+  - name: v2
+    text: How many wine-glass rings are on the napkin? Answer with the number only.
+    image: v2.png
+    answer: "22"
+  - name: v3
+    text: Count the coffee rings on the napkin. Answer with the number only.
+    image: v3.png
+    answer: "26"

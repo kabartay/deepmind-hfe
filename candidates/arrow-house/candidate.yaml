@@ -1,6 +1,6 @@
 category: Arrows, pointers, or indicators
 skill: read which house a curved hand-drawn arrow ends on
-status: draft
+status: dropped
 human_check: ""
 tags: [image, drawn, arrow, A2]
 notes: |
@@ -8,7 +8,8 @@ notes: |
   and path). Images drawn by scripts/drawings/pointer.py; rebuild with candidates/arrow-house/draw.sh.
   The note sits over one house and the arrow sags over another before its head lands on a third; target is
   never an end house. Keys checked by eye 2026-12-06 (14, 11, 22, 44).
-  Likely the easiest of the three for models; kept as a calibration family.
+  Likely the easiest of the three for models; kept as a calibration family.  2026-12-06 remote run 20261206T204926Z-arrow-house-kaggle (2 draws, effort high, official judge): 24/24
+  correct. Solved: dropped.
 prompts:
   - name: seed
     text: My friend drew an arrow to show which house is hers. What number is on her house? Answer with the number only.

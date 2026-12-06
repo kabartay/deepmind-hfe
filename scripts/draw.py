@@ -37,10 +37,13 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--target", required=True)
     s.add_argument("--min-crossings", type=int, default=3)
     s.add_argument("--min-total", type=int, default=7)
+    s.add_argument("--braid-levels", type=int, default=0, help="0 = free wavy strings; 6-9 = dense braid")
+    s.add_argument("--swap-prob", type=float, default=0.6)
     r = sub.add_parser("rings", help="overlapping cup rings on a napkin (A1)")
     r.add_argument("--count", type=int, required=True)
     r.add_argument("--stain", choices=sorted(rings.STAINS), default="coffee")
     r.add_argument("--min-overlapping", type=int, default=0)
+    r.add_argument("--radius", type=float, nargs=2, default=(75.0, 115.0), metavar=("MIN", "MAX"))
     p = sub.add_parser("pointer", help="arrow to one house in a row (A2)")
     p.add_argument("--numbers", type=_csv, required=True)
     p.add_argument("--note", default="My house")
@@ -54,11 +57,18 @@ def make(args: argparse.Namespace) -> Drawing:
     """Build the drawing the arguments describe."""
     if args.kind == "strings":
         spec = strings.StringsSpec(
-            strings.Scene(args.scene), args.names, args.colours, args.target, args.min_crossings, args.min_total
+            strings.Scene(args.scene),
+            args.names,
+            args.colours,
+            args.target,
+            args.min_crossings,
+            args.min_total,
+            args.braid_levels,
+            args.swap_prob,
         )
         return strings.draw(spec, args.seed)
     if args.kind == "rings":
-        return rings.draw(rings.RingsSpec(args.count, args.stain, min_overlapping=args.min_overlapping), args.seed)
+        return rings.draw(rings.RingsSpec(args.count, args.stain, tuple(args.radius), args.min_overlapping), args.seed)
     return pointer.draw(pointer.PointerSpec(args.numbers, args.note), args.seed)
 
 

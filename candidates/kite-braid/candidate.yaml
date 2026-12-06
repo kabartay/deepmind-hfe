@@ -1,0 +1,34 @@
+category: Spatial and Topological Reasoning
+skill: follow one string through a dense tangle of crossing strings to see who holds it
+status: dropped
+human_check: ""
+tags: [image, drawn, path-tracing, C3, ladder]
+notes: |
+  Follow-up to kite-strings, which the sandbox models solved (run 20261206T204926Z-kite-strings-kaggle,
+  23/24). Difficulty ladder: seed 5 strings / 8 crossings, v1 6 / 13, v2 6 / 16, v3 7 / 18. Strings are
+  built as a braid (scripts/drawings/strings.py, --braid-levels): each lane change is one crossing at
+  >= 25 degrees (measured 32-38), no third string near a crossing, the target's string starts >= 2 lanes
+  from its object and passes 4-7 crossings, often twisting with the same neighbour two or three times in
+  a row (counting the twists is the hard part). Rebuild with candidates/kite-braid/draw.sh.
+  Purpose: find the density where the sandbox models break, then keep the easiest level that breaks
+  them as the real family (all 4 prompts at that level).
+  Result (run 20261206T214351Z-kite-braid-kaggle, remote, effort high, 2 draws): 23/24 correct. Only
+  Sonnet 5.5 failed, on v2 (answered Ella twice; Hydrogen and Sol answered Owen, key traced by
+  construction). No level of the ladder breaks the models; dropped.
+prompts:
+  - name: seed
+    text: Five children are flying kites. Who is holding the string of the blue kite? Answer with the child's name only.
+    image: seed.png
+    answer: Leo
+  - name: v1
+    text: Which child is flying the purple kite? Answer with the name only.
+    image: v1.png
+    answer: Nora
+  - name: v2
+    text: At the fair, each child holds one balloon. Whose balloon is the yellow one? Answer with the name only.
+    image: v2.png
+    answer: Owen
+  - name: v3
+    text: Seven children are flying kites. Who is holding the string of the pink kite? Answer with the child's name only.
+    image: v3.png
+    answer: Tom

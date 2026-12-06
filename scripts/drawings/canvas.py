@@ -23,6 +23,7 @@ COLOURS: dict[str, tuple[int, int, int]] = {
     "yellow": (245, 200, 20),
     "purple": (130, 55, 175),
     "orange": (245, 125, 15),
+    "pink": (240, 110, 175),
 }
 INK = (40, 40, 40)
 

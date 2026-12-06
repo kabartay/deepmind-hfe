@@ -236,3 +236,11 @@ class TestFiles:
         assert json.loads((folder / "meta.json").read_text())["models"] == ["m"]
         assert load_report(folder).draws == (draw,)
         assert "| m | 1/1 |" in (folder / "summary.md").read_text()
+
+
+def test_summary_marks_undefined_pass4() -> None:
+    from hfe26.adapters.files import render_summary
+    from hfe26.domain.report import Draw, Outcome, ScreenReport
+
+    draws = tuple(Draw("m", "seed", i, Outcome.CORRECT, "3", "") for i in range(2))
+    assert "n/a (< 4 draws)" in render_summary(ScreenReport("c", "kaggle", draws), "run")

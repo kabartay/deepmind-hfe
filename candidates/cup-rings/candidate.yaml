@@ -1,6 +1,6 @@
 category: Object Counting (Vision)
 skill: count overlapping rings left by cups on a napkin
-status: draft
+status: dropped
 human_check: ""
 tags: [image, drawn, counting, occlusion, A1]
 notes: |
@@ -8,7 +8,8 @@ notes: |
   Images drawn by scripts/drawings/rings.py; rebuild with candidates/cup-rings/draw.sh. Checks per image:
   every pair of rings is either >= 18 px from touching or clearly crossing, centres >= 55 px apart, so no
   ring reads as two and no two read as one. Counts checked by eye 2026-12-06 (9, 11, 8, 12).
-  Photo version (owner's own photo of real cup rings) planned as a later variant.
+  Photo version (owner's own photo of real cup rings) planned as a later variant.  2026-12-06 remote run 20261206T204926Z-cup-rings-kaggle (2 draws, effort high, official judge): 24/24
+  correct at 8-12 rings. Solved: dropped; dense follow-up cup-rings-dense.
 prompts:
   - name: seed
     text: After the meeting, this napkin was covered in coffee-cup rings. How many rings are on the napkin? Answer with the number only.

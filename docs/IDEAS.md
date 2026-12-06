@@ -21,8 +21,8 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 
 | # | Skill | Why models may fail | Variants | Status |
 |---|---|---|---|---|
-| A1 | Count objects that touch or overlap in a real photo (own photo, everyday items) | counting dense or overlapping items is a known weakness; priors pull toward typical counts | change object type, count (6-12), arrangement, lighting | drawn: `cup-rings`; photo variant later |
-| A2 | Read which item an arrow, finger or pointer actually indicates when the arrow is slightly off the obvious target | models snap to the salient object | move the arrow, swap objects, change pointer type | drawn: `arrow-house` |
+| A1 | Count objects that touch or overlap in a real photo (own photo, everyday items) | counting dense or overlapping items is a known weakness; priors pull toward typical counts | change object type, count (6-12), arrangement, lighting | drawn `cup-rings`, `cup-rings-dense` (up to 26 rings) solved, dropped; photo variant next |
+| A2 | Read which item an arrow, finger or pointer actually indicates when the arrow is slightly off the obvious target | models snap to the salient object | move the arrow, swap objects, change pointer type | drawn `arrow-house` solved, dropped |
 | A3 | Colour of a small marked element in a scene where the expected colour differs (e.g. an object painted an unusual colour) | priors about typical colours | change object, colour, position | idea |
 | A4 | Compare lengths or sizes in a drawing where perspective cues mislead little for humans but a lot for models | drawn exactly by script, so the key is certain | change shapes, ratios, positions | idea |
 | A5 | Read a value from an everyday gauge (kitchen scale, analogue clock with unusual hands, thermometer) | dial reading is fragile; models guess round values | change value, dial design | idea |
@@ -40,7 +40,7 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 |---|---|---|---|---|
 | C1 | Left/right from the viewer versus from a person facing the viewer in a photo | perspective swaps | change person, pose, object held | idea |
 | C2 | Track one object through a short sequence of everyday moves where one move is described but not done (conditional, planned, cancelled) | models execute every step (the organisers note the light-bulb version is now often solved, so the twist must be fresh) | change objects, which step is void, wording of the void step | idea |
-| C3 | Path on a small drawn map or maze: which exit a line reaches | line tracing through crossings | change maze, crossings, labels | drawn: `kite-strings` |
+| C3 | Path on a small drawn map or maze: which exit a line reaches | line tracing through crossings | change maze, crossings, labels | drawn `kite-strings`, `kite-braid` (up to 18 crossings) solved, dropped |
 
 ## D. Simple bookkeeping that stays human-easy
 

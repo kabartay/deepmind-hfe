@@ -30,8 +30,8 @@ cp -r candidates/_template candidates/<id>     # then edit candidate.yaml, add i
 
 ```bash
 .venv/bin/python -m scripts.draw strings --scene kites|balloons --names A,B,C,D --colours red,blue,green,yellow \
-    --target red [--min-crossings 3 --min-total 7] --seed N --out candidates/<id>/seed.png   # C3 tangled strings
-.venv/bin/python -m scripts.draw rings --count 9 [--stain coffee|tea|"red wine" --min-overlapping 7] --seed N --out ...  # A1
+    --target red [--min-crossings 3 --min-total 7] [--braid-levels 8 --swap-prob 0.6] --seed N --out candidates/<id>/seed.png   # C3 tangled strings
+.venv/bin/python -m scripts.draw rings --count 9 [--stain coffee|tea|"red wine" --min-overlapping 7 --radius 60 95] --seed N --out ...  # A1
 .venv/bin/python -m scripts.draw pointer --numbers 2,4,6,8,10,12,14,16 [--note "My house"] --seed N --out ...        # A2
 candidates/<id>/draw.sh                         # rebuild a family's images; prints each key as JSON
 ```

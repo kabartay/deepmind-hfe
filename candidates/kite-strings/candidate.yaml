@@ -1,6 +1,6 @@
 category: Spatial and Topological Reasoning
 skill: follow one string through a tangle of crossing strings to see who holds it
-status: draft
+status: dropped
 human_check: ""
 tags: [image, drawn, path-tracing, C3]
 notes: |
@@ -11,7 +11,8 @@ notes: |
   crossing, the holder below the asked object (or next to it) is never the answer. Keys checked by eye
   2026-12-06 (red->Leo, green->Max, blue->Lily, orange->Owen).
   Differs from the public split's line-matching worksheets (Arrows family): no worksheet, no right/wrong
-  check, the lines cross and the task is to trace one.
+  check, the lines cross and the task is to trace one.  2026-12-06 remote run 20261206T204926Z-kite-strings-kaggle (2 draws, effort high, official judge): 23/24
+  correct; only Claude Sonnet 5.5 missed once (v1, said Tom). Solved: dropped; dense follow-up kite-braid.
 prompts:
   - name: seed
     text: Four children are flying kites. Who is holding the string of the red kite? Answer with the child's name only.

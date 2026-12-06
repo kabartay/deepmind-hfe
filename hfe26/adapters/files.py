@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from collections.abc import Iterable
 from dataclasses import asdict
@@ -169,6 +170,11 @@ def load_report(run_dir: Path) -> ScreenReport:
     return ScreenReport(meta["candidate"], meta["backend"], draws)
 
 
+def _score(value: float) -> str:
+    """Three decimals, or 'n/a (< 4 draws)' when the metric is undefined."""
+    return "n/a (< 4 draws)" if math.isnan(value) else f"{value:.3f}"
+
+
 def render_summary(report: ScreenReport, run_name: str) -> str:
     """Markdown table: correct/graded per cell, refusals and errors, family pass^4 per model."""
     prompts = report.prompts()
@@ -181,7 +187,8 @@ def render_summary(report: ScreenReport, run_name: str) -> str:
             t = report.tally(model, p)
             extra = "".join([f" R{t.refused}" if t.refused else "", f" E{t.errors}" if t.errors else ""])
             cells.append(f"{t.correct}/{t.graded}{extra}{' **fail**' if t.failed else ''}")
-        rows.append(f"| {model} | " + " | ".join(cells) + f" | {report.family_pass4(model):.3f} |")
+        score = report.family_pass4(model)
+        rows.append(f"| {model} | " + " | ".join(cells) + f" | {_score(score)} |")
     return "\n".join(
         [
             f"## {run_name}",

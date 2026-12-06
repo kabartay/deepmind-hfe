@@ -10,6 +10,7 @@ permutation the strings were drawn from.
 from __future__ import annotations
 
 import enum
+import itertools
 import math
 import random
 from dataclasses import dataclass
@@ -30,6 +31,9 @@ CLOSE_PX = 14.0
 MAX_CLOSE_RUN_PX = 45.0
 #: Crossings flatter than this are hard for people to follow.
 MIN_CROSSING_DEG = 25.0
+#: Braid limit: the side-by-side stretch of a clean crossing at MIN_CROSSING_DEG (2 * CLOSE_PX / sin),
+#: plus a margin; braids cross at ~35-45 degrees, so the wavy limit above would reject clean crossings.
+BRAID_MAX_CLOSE_RUN_PX = 2 * CLOSE_PX / math.sin(math.radians(MIN_CROSSING_DEG)) + 5
 #: A third string must keep this far from any crossing point (no three-way junctions).
 MIN_THIRD_PX = 30.0
 #: Two crossings of the same pair closer than this look like the strings touch twice.
@@ -37,6 +41,8 @@ MIN_REPEAT_PX = 45.0
 #: Strings keep this far from objects they are not tied to.
 OBJECT_CLEARANCE_PX = 62.0
 STRING_COLOUR = (55, 55, 55)
+#: Random sideways offset of a braid string at each level, so the braid does not look ruled.
+BRAID_JITTER_PX = 12.0
 MAX_ATTEMPTS = 50000
 
 
@@ -58,6 +64,9 @@ class StringsSpec:
         target: The colour the question asks about.
         min_crossings: Fewest crossings on the target's string.
         min_total: Fewest crossings over all strings.
+        braid_levels: 0 for free wavy strings; otherwise the number of height levels of a braid, where
+            strings move between lanes and neighbours swap places (dense tangles that stay legible).
+        swap_prob: Chance that a pair of neighbouring lanes swaps at a braid level.
     """
 
     scene: Scene
@@ -66,6 +75,8 @@ class StringsSpec:
     target: str
     min_crossings: int = 3
     min_total: int = 7
+    braid_levels: int = 0
+    swap_prob: float = 0.6
 
     def __post_init__(self) -> None:
         if len(self.names) != len(self.colours) or len(self.names) < 3:
@@ -87,6 +98,82 @@ def _string(rng: random.Random, start: Point, end: Point) -> list[Point]:
         y = start[1] + t * (end[1] - start[1])
         points.append((x, y))
     return points
+
+
+def _rounded_polyline(values: list[float], samples_per_gap: int) -> list[float]:
+    """Straight runs between `values`, corners rounded by a short moving average.
+
+    Straight lane changes keep crossings steep (about 2 * atan(level height / lane spacing)); a spline
+    would steepen the lane change and flatten the crossing.
+    """
+    raw: list[float] = []
+    for a, b in itertools.pairwise(values):
+        raw.extend(a + (b - a) * i / samples_per_gap for i in range(samples_per_gap))
+    raw.append(values[-1])
+    half = max(1, samples_per_gap // 6)
+    out = []
+    for i in range(len(raw)):
+        window = raw[max(0, i - half) : i + half + 1]
+        out.append(sum(window) / len(window))
+    out[0], out[-1] = raw[0], raw[-1]
+    return out
+
+
+def _braid(
+    rng: random.Random, spec: StringsSpec, xs: list[float], anchors: list[Point]
+) -> tuple[list[int], list[list[Point]]]:
+    """Strings that move between lanes, neighbours swapping at each level; returns (object per holder, strings).
+
+    The target's string starts at least two lanes from its object and is steered so that it arrives there
+    by the top level, wandering on the way; every other swap is random. Each swap is one crossing.
+    """
+    n, levels = len(xs), spec.braid_levels
+    goal = spec.colours.index(spec.target)
+    start = rng.choice([h for h in range(n) if abs(h - goal) >= 2])
+    occupant = list(range(n))  # holder in each lane
+    through: list[list[float]] = [[xs[h] + HAND_DX] for h in range(n)]
+    swap_levels = list(range(2, levels))
+    for k in range(1, levels):
+        if k >= 2:
+            lane = occupant.index(start)
+            need = abs(lane - goal)
+            left = len(swap_levels) - swap_levels.index(k)
+            toward = lane + (1 if goal > lane else -1) if need else None
+            options = [lane - 1, lane + 1]
+            if need >= left and toward is not None:
+                move = toward
+            else:
+                roll = rng.random()
+                if roll < 0.45 and toward is not None:
+                    move = toward
+                elif roll < 0.8 and need + 1 < left:
+                    move = rng.choice([o for o in options if 0 <= o < n])
+                else:
+                    move = None
+            busy: set[int] = set()
+            if move is not None and 0 <= move < n:
+                occupant[lane], occupant[move] = occupant[move], occupant[lane]
+                busy = {lane, move}
+            other = rng.randrange(2)
+            while other < n - 1:
+                if other not in busy and other + 1 not in busy and rng.random() < spec.swap_prob:
+                    occupant[other], occupant[other + 1] = occupant[other + 1], occupant[other]
+                    other += 2
+                else:
+                    other += 1
+        for lane, h in enumerate(occupant):
+            through[h].append(xs[lane] + rng.uniform(-BRAID_JITTER_PX, BRAID_JITTER_PX))
+    tied = [0] * n
+    for lane, h in enumerate(occupant):
+        tied[h] = lane
+        through[h].append(anchors[lane][0])
+    per_gap = max(8, SAMPLES // levels)
+    strings = []
+    for h in range(n):
+        x_values = _rounded_polyline(through[h], per_gap)
+        top = anchors[tied[h]][1]
+        strings.append([(x, HAND_Y + (top - HAND_Y) * i / (len(x_values) - 1)) for i, x in enumerate(x_values)])
+    return tied, strings
 
 
 def _check(
@@ -122,12 +209,13 @@ def _check(
         for o, centre in enumerate(objects):
             if o != tied[k] and index[k].nearest(centre, OBJECT_CLEARANCE_PX) < OBJECT_CLEARANCE_PX:
                 return None
+    limit = BRAID_MAX_CLOSE_RUN_PX if spec.braid_levels else MAX_CLOSE_RUN_PX
     longest_run = 0.0
     for i in range(n):
         for j in range(n):
             if i != j:
                 longest_run = max(longest_run, longest_close_run(strings[i], index[j], CLOSE_PX))
-                if longest_run > MAX_CLOSE_RUN_PX:
+                if longest_run > limit:
                     return None
     return {
         "crossings_total": len(points),
@@ -155,15 +243,23 @@ def layout(spec: StringsSpec, seed: int) -> tuple[list[int], list[list[Point]], 
     target_object = spec.colours.index(spec.target)
     for attempt in range(MAX_ATTEMPTS):
         rng = random.Random(seed + attempt)
-        # The holder straight below the target object, or next to it, would be the lazy guess: keep it wrong.
-        holder = rng.choice([h for h in range(n) if abs(h - target_object) >= 2])
-        others = [o for o in range(n) if o != target_object]
-        rng.shuffle(others)
-        tied = [*others[:holder], target_object, *others[holder:]]
+        if not spec.braid_levels:
+            # Wavy mode draws the permutation before the balloon heights (keeps committed images reproducible).
+            holder = rng.choice([h for h in range(n) if abs(h - target_object) >= 2])
+            others = [o for o in range(n) if o != target_object]
+            rng.shuffle(others)
+            tied = [*others[:holder], target_object, *others[holder:]]
         lift = [rng.uniform(-25, 25) if spec.scene is Scene.BALLOONS else 0.0 for _ in range(n)]
         objects = [(xs[o], OBJECT_Y - 60 + lift[o]) for o in range(n)]
         anchors = [(xs[o], OBJECT_Y + lift[o]) for o in range(n)]
-        strings = [_string(rng, (xs[h] + HAND_DX, HAND_Y), anchors[tied[h]]) for h in range(n)]
+        if spec.braid_levels:
+            tied, strings = _braid(rng, spec, xs, anchors)
+            holder = tied.index(target_object)
+        else:
+            strings = [_string(rng, (xs[h] + HAND_DX, HAND_Y), anchors[tied[h]]) for h in range(n)]
+        # The holder straight below the target object, or next to it, would be the lazy guess: keep it wrong.
+        if abs(holder - target_object) < 2:
+            continue
         checks = _check(strings, objects, tied, holder, spec)
         if checks is not None:
             return tied, strings, anchors, checks, seed + attempt
