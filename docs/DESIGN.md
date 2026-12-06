@@ -25,10 +25,11 @@ Two constraints shape the plan:
 | Step | Where | Status |
 |---|---|---|
 | Repo, rules, forum, data facts, local screen | openspec `establish-screening-pipeline` | done 2026-12-06 |
-| Owner joins the competition | SUBMISSION.md step 1 | open (owner) |
-| Idea backlog by failure mode | IDEAS.md | first version 2026-12-06 |
+| Owner joins the competition | SUBMISSION.md step 1 | done 2026-12-06 |
+| Idea backlog by failure mode | IDEAS.md | first version 2026-12-06; re-ranked by the tech paper (D9) |
+| Tech paper read | PAPER.md | done 2026-12-06 |
 | Image tooling: scripted drawings with an exact answer key | openspec `add-drawn-images` (to propose) | open |
-| Remote screen on the sandbox models via Kaggle benchmark tasks | openspec `add-remote-screen` (proposed) | needs owner yes (D4) |
+| Remote screen on the sandbox models via Kaggle benchmark tasks | openspec `add-remote-screen` | owner yes 2026-12-06; building |
 | Draft 6-10 candidate families, lint, local screen | `candidates/` | open |
 | Human checks, sandbox submissions, read responses | owner, SUBMISSION.md | open |
 | Select 2 finals | owner, by 2026-12-15 | open |
@@ -45,6 +46,7 @@ Two constraints shape the plan:
 | D6 | 2026-12-06 | Relatability evidence: every finalist is answered by at least 4 people who have not seen it, timed, without tools; at least 3 must be right. Recorded in `human_check` | criterion 1 is phrased exactly as "3 of 4 random adults" | Evaluation page |
 | D7 | 2026-12-06 | Images are own photos or drawn by our scripts; no AI-generated images. Each image variant gets its own image | AI-image artefacts are a named rejection reason; the public split never reuses an image within a family | What gets rejected; DATA.md |
 | D8 | 2026-12-06 | Ideas start from images and fresh everyday situations, not classic text traps | organisers: text traps "are getting solved", the strongest submissions use images; visual perception drives 74% of errors | Examples page; 761649 |
+| D9 | 2026-12-06 | Priority targets from the tech paper: vision tasks on position, direction or path in an image and on counting with occlusion; answers checkable at a glance; variants keep the hard element; every candidate gets an ambiguity review by someone who did not write it. Avoid analogical, probabilistic and calendar tasks | 73% of wrong answers are visual (31% position/direction/path, 23% counting); thinking adds only +1.9 to +5.7 pp on vision subcategories vs +26 to +30 pp on symbolic ones; humans are most accurate on vision; the organisers' own QA removed 46% of families for ambiguity or wrong keys; the three avoided subcategories had no surviving families | docs/PAPER.md (sections 2.5, 4.5, 4.6, Table A3) |
 
 ## 4. Results
 
@@ -53,7 +55,7 @@ correct/graded draws per model.
 
 | Date | Candidate | Run / route | Models | Result | Notes |
 |---|---|---|---|---|---|
-| | | | | | no runs yet |
+| 2026-12-06 | public check (public split, Spatial and Topological Reasoning seed; local only, gitignored) | `20261206T182310Z-_local-check-proxy` | anthropic/claude-sonnet-5@default, 1 draw; judge gemini-3-flash-preview | 1/1 correct (MEASURED); 29 input / 556 output tokens | plumbing check: proxy URL layout, adaptive thinking and judge reply all work; answer and verdict checked by hand |
 
 ## 5. Open questions
 

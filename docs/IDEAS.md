@@ -2,7 +2,7 @@
 
 Directions for candidate families, grouped by the failure mode they target. Each idea names the skill,
 why models plausibly fail, and how the 4 variants change surface details. Status moves to a candidate
-id once drafted. Private: never post these publicly (CLAUDE.md).
+id once drafted. Priority order: A2, C3, A1, B1, then the rest. Private: never post these publicly (CLAUDE.md).
 
 Sources of the failure modes: the organisers' examples and rejection list (COMPETITION.md), the
 announcement (visual perception drives 74% of errors) and the public split's category mix (DATA.md). No
@@ -11,8 +11,10 @@ idea copies a public-split prompt or an organiser example.
 ## Ranking rule
 
 Score each idea 1-3 on: **human ease** (a child gets it in under a minute), **answer key certainty**
-(exact, checkable at a glance), **expected model failure** (all three, including GPT-6.2 Sol), and
-**variant room** (4 clean variants without changing the skill). Draft the top ones first. Drop any idea
+(exact, checkable at a glance), **expected model failure** (all three, including GPT-6.2 Sol), **variant
+room** (4 clean variants that keep the hard element), and **shock value** (the failure looks absurd, the
+organisers' third seed criterion). The tech paper (PAPER.md, D9) puts vision tasks on position, direction,
+path and counting with occlusion first: 54% of all wrong answers, and reasoning effort barely helps. Draft the top ones first. Drop any idea
 whose local screen is solved by Claude Sonnet 5 on most draws.
 
 ## A. Perception that language priors override (images)

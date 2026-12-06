@@ -16,3 +16,5 @@ __pycache__/
 *.egg-info/
 .DS_Store
 .claude/
+# local-only check candidates built from the public split (competition data: never committed)
+/candidates/_local*/
