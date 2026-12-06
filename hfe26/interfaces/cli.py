@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Mukharbek Organokov
-"""Command line: `python -m hfe26 list|lint|screen|report|models` (docs/PIPELINES.md)."""
+"""Command line: `python -m hfe26 list|lint|models|screen|remote|report` (docs/PIPELINES.md)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from pathlib import Path
 
 from hfe26.adapters.files import load_report, render_summary
 from hfe26.application.ports import HfeError
+from hfe26.application.screen import make_plan
+from hfe26.domain.candidate import Candidate
 from hfe26.domain.lint import Severity, lint
 from hfe26.domain.metrics import OFFICIAL_DRAWS
 from hfe26.interfaces import compose
@@ -58,6 +60,17 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="print the plan and call count only")
     p.set_defaults(func=_screen)
 
+    p = sub.add_parser("remote", help="screen on any Kaggle benchmark model via a private benchmark task")
+    p.add_argument("id")
+    p.add_argument(
+        "--models", default="sandbox", help="set name from configs/models.yaml or comma-separated Kaggle slugs"
+    )
+    p.add_argument("--draws", type=int, default=OFFICIAL_DRAWS, help="samples per (model, prompt)")
+    p.add_argument("--prompts", default="", help="comma-separated prompt names (default: whole family)")
+    p.add_argument("--effort", default="high", help="none|low|medium|high|default (provider default)")
+    p.add_argument("--dry-run", action="store_true", help="print the plan and call count only")
+    p.set_defaults(func=_remote)
+
     p = sub.add_parser("report", help="print the summary of a run directory")
     p.add_argument("run_dir", type=Path)
     p.set_defaults(func=_report)
@@ -98,9 +111,7 @@ def _screen(args: argparse.Namespace) -> int:
     names = frozenset(n.strip() for n in args.prompts.split(",") if n.strip()) or None
     models = sets.resolve(args.models)
     judge = args.judge or sets.judge
-    blocking = [f for f in lint(candidate) if f.severity is Severity.ERROR]
-    if blocking:
-        raise ValueError(f"{candidate.id} has lint errors; run `python -m hfe26 lint {candidate.id}`")
+    _require_clean(candidate)
     if args.dry_run:
         prompts = candidate.select(names)
         calls = len(models) * len(prompts) * args.draws
@@ -117,6 +128,31 @@ def _screen(args: argparse.Namespace) -> int:
     print(render_summary(report, run_dir.name))
     print(f"draws: {run_dir / 'draws.jsonl'}")
     return 0
+
+
+def _remote(args: argparse.Namespace) -> int:
+    sets = compose.model_sets()
+    candidate = compose.candidates().load(args.id)
+    _require_clean(candidate)
+    names = frozenset(n.strip() for n in args.prompts.split(",") if n.strip()) or None
+    plan = make_plan(candidate, sets.resolve(args.models), args.draws, 1, names)
+    effort = None if args.effort == "default" else args.effort
+    print(
+        f"{candidate.id}: {len(plan.prompts)} prompt(s) x {len(plan.models)} model(s) x {plan.draws} draws "
+        f"= {plan.calls} model calls + up to {plan.calls} judge calls on Kaggle (private task), effort {args.effort}"
+    )
+    print(f"models: {', '.join(plan.models)}", flush=True)
+    if args.dry_run:
+        return 0
+    report, run_dir = compose.remote_service().run(candidate, plan, effort)
+    print(render_summary(report, run_dir.name))
+    print(f"draws: {run_dir / 'draws.jsonl'}")
+    return 0
+
+
+def _require_clean(candidate: Candidate) -> None:
+    if any(f.severity is Severity.ERROR for f in lint(candidate)):
+        raise ValueError(f"{candidate.id} has lint errors; run `python -m hfe26 lint {candidate.id}`")
 
 
 def _report(args: argparse.Namespace) -> int:

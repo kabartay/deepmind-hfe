@@ -4,12 +4,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from hfe26.domain.candidate import Candidate
+from hfe26.domain.candidate import Candidate, Prompt
 from hfe26.domain.report import Draw, ScreenReport
 
 
@@ -60,6 +60,21 @@ class Judge(Protocol):
 
         Raises:
             ModelCallError: The judge call failed after retries.
+        """
+        ...
+
+
+class BatchScreener(Protocol):
+    """Screens a whole family on several models in one remote job (e.g. a Kaggle benchmark task)."""
+
+    def screen(
+        self, candidate: Candidate, prompts: tuple[Prompt, ...], models: Sequence[str], draws: int, effort: str | None
+    ) -> tuple[Draw, ...]:
+        """Return every judged draw.
+
+        Raises:
+            ModelCallError: The remote job failed.
+            ConfigError: Its results could not be read.
         """
         ...
 

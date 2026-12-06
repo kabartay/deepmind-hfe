@@ -22,7 +22,7 @@ appear on the public web (contamination, Uniqueness).
 |---|---|
 | Competition joined | yes (2026-12-06) |
 | Candidates | none yet |
-| Local screen | built, unit-tested (51 tests), first live check passed 2026-12-06 |
+| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 60 tests |
 | Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
 
 Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).
@@ -34,7 +34,8 @@ Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).
 2. **Lint** (`python -m hfe26 lint <id>`) checks it against the organisers' four criteria and rejection
    list: unknown category, no answer format, rubric without a wrong case, off-limits or viral wording,
    missing image, no human check.
-3. **Local screen** (`python -m hfe26 screen <id>`) follows the official protocol: 6 single-turn draws per
+3. **Screens**: `python -m hfe26 remote <id>` runs the family on the three sandbox models and the official
+   judge through a private Kaggle benchmark task (D10). `python -m hfe26 screen <id>` follows the official protocol: 6 single-turn draws per
    prompt and model, high reasoning effort, and the official equivalence-judge prompt. It reports
    correct/graded counts, refusals, our fail rule and family pass^4. The models reachable locally are
    weaker than the sandbox's (D4). If they solve a task, it is dropped before any sandbox quota is spent.

@@ -47,8 +47,22 @@ docs/DESIGN.md section 4.
 Read the wrong answers in `draws.jsonl`: a failure counts only if the model saw everything it needed and
 the judge was right.
 
-## Remote screen on the sandbox models (proposed, not built)
+## Remote screen on the sandbox models (private Kaggle benchmark task)
 
-`kaggle benchmarks tasks push <slug> -f <file>` then `kaggle benchmarks tasks run <slug> -m gemini-4-hydrogen
--m claude-sonnet-5-5-default -m gpt-6.2-sol --wait`; results via `tasks status` and `tasks download`. See
-openspec `add-remote-screen`. Needs the owner's yes.
+```bash
+.venv/bin/python -m hfe26 remote <id> --dry-run              # plan and call count
+.venv/bin/python -m hfe26 remote <id> --prompts seed --draws 2  # cheap first look on the 3 sandbox models
+.venv/bin/python -m hfe26 remote <id>                          # whole family, 6 draws, effort high
+```
+
+Options: `--models <set|slug,slug>` (default `sandbox`; any slug from `kaggle benchmarks tasks models`),
+`--prompts`, `--draws`, `--effort none|low|medium|high|default`. It renders `runs/remote/hfe26-<id>.py`,
+pushes it (private; a re-push makes a new version), runs it with `--wait`, downloads to
+`runs/remote/download/` and writes `runs/<stamp>-<id>-kaggle/` like a local screen. Never run
+`kaggle benchmarks tasks publish`. Manual steps if something breaks:
+
+```bash
+kaggle benchmarks tasks status hfe26-<id>
+kaggle benchmarks tasks log hfe26-<id> -m gpt-6.2-sol
+kaggle benchmarks tasks list            # our tasks all start with hfe26-
+```

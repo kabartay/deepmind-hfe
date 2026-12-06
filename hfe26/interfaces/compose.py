@@ -11,14 +11,17 @@ import yaml
 
 from hfe26.adapters.files import JsonlRuns, YamlCandidates, proxy_credentials, read_env
 from hfe26.adapters.judge import ProxyJudge
+from hfe26.adapters.kaggle_runs import KaggleTaskBackend
 from hfe26.adapters.proxy import ProxyModelClient
 from hfe26.application.ports import ConfigError
-from hfe26.application.screen import ScreenService
+from hfe26.application.screen import BatchScreenService, ScreenService
 
 #: Repository root (this file is hfe26/interfaces/compose.py).
 ROOT = Path(__file__).resolve().parents[2]
 #: Backend name written into run names and reports.
 LOCAL_BACKEND = "proxy"
+#: Backend name of remote screens (private Kaggle benchmark tasks).
+REMOTE_BACKEND = "kaggle"
 
 
 @dataclass(frozen=True)
@@ -64,3 +67,8 @@ def screen_service(judge_model: str, effort: str, root: Path = ROOT) -> ScreenSe
     client = ProxyModelClient(url, key, effort=effort)
     judge = ProxyJudge(url, key, model=judge_model)
     return ScreenService(client, judge, JsonlRuns(root / "runs"), LOCAL_BACKEND)
+
+
+def remote_service(root: Path = ROOT) -> BatchScreenService:
+    """Remote screening through private Kaggle benchmark tasks, recording into `runs/`."""
+    return BatchScreenService(KaggleTaskBackend(root / "runs" / "remote"), JsonlRuns(root / "runs"), REMOTE_BACKEND)

@@ -1,10 +1,10 @@
 # Model sets for `python -m hfe26 screen --models <set>` (docs/DESIGN.md D4).
 sets:
-  # The Kaggle sandbox's three models ("Submit a task", 2026-11-24 announcement). The local proxy key
-  # does NOT reach them (checked 2026-12-06); kept for the remote route (openspec add-remote-screen).
+  # The Kaggle sandbox's three models ("Submit a task", 2026-11-24 announcement), as Kaggle benchmark
+  # slugs. Not reachable with the local proxy key; use `python -m hfe26 remote` (private benchmark task).
   sandbox:
-    - google/gemini-4-hydrogen
-    - anthropic/claude-sonnet-5-5-default
+    - gemini-4-hydrogen
+    - claude-sonnet-5-5-default
     - gpt-6.2-sol
   # Reachable with the key from `kaggle benchmarks init` (LLMS_AVAILABLE, 2026-12-06): one per family.
   local:

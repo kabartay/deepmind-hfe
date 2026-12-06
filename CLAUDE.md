@@ -52,8 +52,9 @@ included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (
   not the sandbox three (docs/DESIGN.md D4). Model and judge calls run on the owner's Kaggle quota,
   which the sandbox may share: **ask the owner before the first screening run of a session** and state
   the call count (`screen --dry-run`).
-- Pushing or running Kaggle benchmark tasks (`kaggle benchmarks tasks push|run`) creates objects on the
-  owner's Kaggle account: ask first, keep them private, never `publish`.
+- Remote screens (`python -m hfe26 remote`) push private Kaggle benchmark tasks named `hfe26-*` and run
+  them on the owner's Kaggle quota: approved by the owner 2026-12-06. State the call count (`--dry-run`)
+  before a full family; never `kaggle benchmarks tasks publish`.
 - No paid provider API keys (Anthropic, OpenAI, Gemini, Vertex) without the owner's yes.
 
 ## Code
