@@ -1,6 +1,6 @@
 ## 1. Check
 
-- [ ] 1.1 Owner yes to pushing private benchmark tasks and spending quota on them.
+- [x] 1.1 Owner yes to pushing private benchmark tasks and spending quota on them: 2026-12-06
 - [ ] 1.2 One hand-written task on a public-split prompt: confirm images, draws in separate chats and that runs on `gpt-6.2-sol` are allowed. Verify: `kaggle benchmarks tasks status <slug>`
 
 ## 2. Build

@@ -7,7 +7,8 @@ in English.
 ## Read first
 
 `docs/COMPETITION.md` (rules, criteria, deadline), `docs/FORUM.md` (organiser rulings), `docs/DATA.md`
-(public split, metric, leaderboard), `docs/DESIGN.md` (decisions and every screening result, failures
+(public split, metric, leaderboard), `docs/PAPER.md` (the organisers' tech paper: how
+they filtered tasks, where models fail), `docs/DESIGN.md` (decisions and every screening result, failures
 included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (commands),
 `docs/SUBMISSION.md` (owner steps on Kaggle), `candidates/README.md` (candidate format),
 `openspec/changes/` (open work).

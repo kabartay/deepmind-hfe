@@ -53,6 +53,8 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 
 | Direction | Why |
 |---|---|
+| Analogies, probability, calendar or date arithmetic | no family in these subcategories survived the organisers' filtering (PAPER.md) |
+| Plain text procedures (string edits, sorting, sequences) | fixed by reasoning effort (+21 to +30 pp from low to high), so the sandbox models at high effort solve them |
 | Riddles, wordplay, trick phrasing | fool people too (Fundamental logic) |
 | Calendar arithmetic over months, multi-step maths | needs tools (Relatability) |
 | AI-generated images | named rejection reason (D7) |

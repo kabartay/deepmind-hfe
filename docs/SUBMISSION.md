@@ -3,7 +3,7 @@
 Everything here happens in the browser on the owner's Kaggle account; nothing is automated.
 
 1. **Join** the competition: open https://www.kaggle.com/competitions/hfe-competition, accept the
-   rules. Not done on 2026-12-06 (`userHasEntered False`).
+   rules. Done 2026-12-06.
 2. **Submit a task**: on https://www.kaggle.com/benchmarks/deepmind/hfe click "Submit a task". Paste the
    seed prompt, attach its one image if any, and fill the answer field (exact value or rubric, copied
    from `candidates/<id>/candidate.yaml`). The sandbox runs Gemini 4 Hydrogen, Claude Sonnet 5.5 and

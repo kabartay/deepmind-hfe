@@ -20,9 +20,9 @@ appear on the public web (contamination, Uniqueness).
 
 | | |
 |---|---|
-| Competition joined | not yet (owner action, docs/SUBMISSION.md) |
+| Competition joined | yes (2026-12-06) |
 | Candidates | none yet |
-| Local screen | built and unit-tested (51 tests); no model calls made yet |
+| Local screen | built, unit-tested (51 tests), first live check passed 2026-12-06 |
 | Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
 
 Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).

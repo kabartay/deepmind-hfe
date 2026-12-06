@@ -72,7 +72,8 @@ shaky variant zeroes the family.
 Of the sandbox's three models, GPT-6.2 Sol (0.875) is the hardest to fail, then Hydrogen (0.705), then
 Sonnet 5.5 (0.656). A 3/3 task must beat GPT-6.2 Sol.
 
-The Overview's figures differ from the leaderboard ("15 models ... top model solving just 83.4% of task
+The tech paper's Table 4 (PAPER.md) gives family pass^4 at highest effort: GPT-6.2 Sol 86.9%, Hydrogen
+68.9%, Sonnet 5.5 67.6%; the live leaderboard above differs slightly. The Overview's figures differ from the leaderboard ("15 models ... top model solving just 83.4% of task
 families consistently"; the announcement says 18 models, top-5 average 85.6%). The leaderboard has been
 updated since; we quote each figure with its source.
 
