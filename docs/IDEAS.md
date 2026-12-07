@@ -31,7 +31,7 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 
 | # | Skill | Why models may fail | Variants | Status |
 |---|---|---|---|---|
-| B1 | Question presupposes an item or count that is not in the image; correct answer is "none" | models answer the question as asked (organisers' best-performing pattern; must not copy their jars/keys/oranges) | change scene type, the false attribute (count, colour, position), phrasing | idea |
+| B1 | Question presupposes an item or count that is not in the image; correct answer is "none" | models answer the question as asked (organisers' best-performing pattern; must not copy their jars/keys/oranges) | change scene type, the false attribute (count, colour, position), phrasing | drawn `kite-post` (string tied to a post) solved, dropped |
 | B2 | Question asks "which X is Y" where two X are Y (answer: both) | models pick one | change X, Y, which ones qualify | idea |
 
 ## C. Spatial and positional state (text or drawn image)

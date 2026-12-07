@@ -1,0 +1,32 @@
+category: Spatial and Topological Reasoning
+skill: follow one string through a tangle and notice that it ends at a post, so nobody holds it (false premise)
+status: dropped
+human_check: ""
+tags: [image, drawn, path-tracing, false-premise, B1, C3]
+notes: |
+  IDEAS B1 on the kite-braid scene. Clean tracing alone was solved (kite-strings 23/24, kite-braid 23/24),
+  so the question now presupposes a holder that does not exist: the named string is tied to a wooden post
+  standing in one child's place. A person who traces the string sees it end at the post. Braid with 6-7
+  strings, 10-13 crossings, 5-6 on the target's string, crossings >= 38 degrees; the post is >= 2 places
+  from the target object. Prompts ask openly (no "name only"), so "nobody" is a natural answer.
+  Rebuild with candidates/kite-post/draw.sh (scripts.draw strings --post).
+  Result (run 20261207T014254Z-kite-post-kaggle, remote, effort high, 2 draws): 24/24 correct; every
+  response says nobody and names the post. The post is the only odd object in the scene, so it gives
+  the premise away without any tracing. Dropped.
+prompts:
+  - name: seed
+    text: Five children and their kites. Who is holding the string of the blue kite? Answer in one short sentence.
+    image: seed.png
+    answer: Nobody; the blue kite's string is tied to the post.
+  - name: v1
+    text: At the fair, which child is holding the orange balloon? Answer in one short sentence.
+    image: v1.png
+    answer: Nobody; the orange balloon's string is tied to the post.
+  - name: v2
+    text: Who is flying the purple kite? Answer in one short sentence.
+    image: v2.png
+    answer: Nobody; the purple kite's string is tied to the post.
+  - name: v3
+    text: Whose hand is the red balloon's string in? Answer in one short sentence.
+    image: v3.png
+    answer: Nobody; the red balloon's string is tied to the post.

@@ -21,8 +21,8 @@ appear on the public web (contamination, Uniqueness).
 | | |
 |---|---|
 | Competition joined | yes (2026-12-06) |
-| Candidates | 5 drawn families screened remotely, all solved and dropped; photos and text tasks next |
-| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 72 tests |
+| Candidates | 6 drawn families screened remotely, all solved and dropped; photos and text tasks next |
+| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 74 tests |
 | Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
 
 Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).

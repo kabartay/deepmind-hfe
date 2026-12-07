@@ -39,6 +39,7 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--min-total", type=int, default=7)
     s.add_argument("--braid-levels", type=int, default=0, help="0 = free wavy strings; 6-9 = dense braid")
     s.add_argument("--swap-prob", type=float, default=0.6)
+    s.add_argument("--post", action="store_true", help="tie the target's string to a post (B1; answer nobody)")
     r = sub.add_parser("rings", help="overlapping cup rings on a napkin (A1)")
     r.add_argument("--count", type=int, required=True)
     r.add_argument("--stain", choices=sorted(rings.STAINS), default="coffee")
@@ -65,6 +66,7 @@ def make(args: argparse.Namespace) -> Drawing:
             args.min_total,
             args.braid_levels,
             args.swap_prob,
+            args.post,
         )
         return strings.draw(spec, args.seed)
     if args.kind == "rings":

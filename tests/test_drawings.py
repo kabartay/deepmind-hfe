@@ -116,6 +116,32 @@ class TestBraid:
         assert checks["longest_side_by_side_px"] <= strings.BRAID_MAX_CLOSE_RUN_PX
 
 
+class TestPost:
+    SPEC = strings.StringsSpec(
+        strings.Scene.KITES,
+        ("Anna", "Ben", "Mia", "Leo", "Sara"),
+        ("red", "blue", "green", "yellow", "purple", "orange"),
+        "blue",
+        min_crossings=4,
+        min_total=10,
+        braid_levels=7,
+        post=True,
+    )
+
+    def test_target_string_ends_at_the_post(self) -> None:
+        d = strings.draw(self.SPEC, 1000)
+        tied, _, _, _, _ = strings.layout(self.SPEC, d.seed)
+        held_by = d.checks["held_by"]
+        assert d.answer == strings.NOBODY
+        assert isinstance(held_by, list) and held_by[1] == strings.NOBODY
+        assert [n for n in held_by if n != strings.NOBODY] != [] and sorted(tied) == list(range(6))
+        assert sorted(n for n in held_by if n != strings.NOBODY) == sorted(self.SPEC.names)
+
+    def test_post_needs_one_name_fewer(self) -> None:
+        with pytest.raises(ValueError):
+            strings.StringsSpec(strings.Scene.KITES, ("A", "B", "C"), ("red", "blue", "green"), "red", post=True)
+
+
 def test_committed_balloon_image_rebuilds_byte_for_byte(tmp_path: Path) -> None:
     """Generator changes must not silently alter images already screened (candidates/kite-strings/v2.png)."""
     committed = Path(__file__).resolve().parents[1] / "candidates" / "kite-strings" / "v2.png"

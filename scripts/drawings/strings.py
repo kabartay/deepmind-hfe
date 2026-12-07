@@ -5,6 +5,9 @@
 The question names one kite or balloon and asks who holds its string. All strings share one colour, so
 the only route to the answer is tracing the string through its crossings. The answer key is the
 permutation the strings were drawn from.
+
+With `post` (IDEAS B1, false premise) the target's string ends at a wooden post standing in one child's
+place, so nobody holds it and the answer is NOBODY.
 """
 
 from __future__ import annotations
@@ -41,6 +44,11 @@ MIN_REPEAT_PX = 45.0
 #: Strings keep this far from objects they are not tied to.
 OBJECT_CLEARANCE_PX = 62.0
 STRING_COLOUR = (55, 55, 55)
+#: Answer key when the target's string is tied to a post.
+NOBODY = "nobody"
+POST_WOOD = (150, 105, 60)
+#: The post's half width and where it meets the ground.
+POST_HALF_WIDTH, POST_FOOT_Y = 9.0, 862.0
 #: Random sideways offset of a braid string at each level, so the braid does not look ruled.
 BRAID_JITTER_PX = 12.0
 MAX_ATTEMPTS = 50000
@@ -67,6 +75,8 @@ class StringsSpec:
         braid_levels: 0 for free wavy strings; otherwise the number of height levels of a braid, where
             strings move between lanes and neighbours swap places (dense tangles that stay legible).
         swap_prob: Chance that a pair of neighbouring lanes swaps at a braid level.
+        post: The target's string is tied to a post in one child's place (false premise); then there is
+            one name fewer than colours and the answer is NOBODY.
     """
 
     scene: Scene
@@ -77,10 +87,11 @@ class StringsSpec:
     min_total: int = 7
     braid_levels: int = 0
     swap_prob: float = 0.6
+    post: bool = False
 
     def __post_init__(self) -> None:
-        if len(self.names) != len(self.colours) or len(self.names) < 3:
-            raise ValueError("need at least 3 holders and one colour per holder")
+        if len(self.names) + self.post != len(self.colours) or len(self.colours) < 3:
+            raise ValueError("need at least 3 strings and one colour per string (one name fewer with a post)")
         if self.target not in self.colours or any(c not in COLOURS for c in self.colours):
             raise ValueError(f"target and colours must be among {sorted(COLOURS)}")
 
@@ -238,7 +249,7 @@ def layout(spec: StringsSpec, seed: int) -> tuple[list[int], list[list[Point]], 
     Raises:
         RuntimeError: No clean layout within MAX_ATTEMPTS seeds.
     """
-    n = len(spec.names)
+    n = len(spec.colours)
     xs = _holder_x(n)
     target_object = spec.colours.index(spec.target)
     for attempt in range(MAX_ATTEMPTS):
@@ -276,6 +287,21 @@ def _child(canvas: Canvas, x: float, name: str) -> None:
     canvas.text((x, 905), name, 32)
 
 
+def _post(canvas: Canvas, x: float) -> None:
+    """A wooden post with the string knotted at its top, standing where a child's hand would be."""
+    top = HAND_Y - 4
+    canvas.draw.rectangle(
+        canvas.pts([(x - POST_HALF_WIDTH, top), (x + POST_HALF_WIDTH, POST_FOOT_Y)]),
+        fill=POST_WOOD,
+        outline=INK,
+        width=int(canvas.s(3)),
+    )
+    canvas.draw.ellipse(
+        canvas.pts([(x - 7, top + 6), (x + 7, top + 20)]), outline=STRING_COLOUR, width=int(canvas.s(3))
+    )
+    canvas.draw.line(canvas.pts([(x - 40, POST_FOOT_Y), (x + 40, POST_FOOT_Y)]), fill=INK, width=int(canvas.s(3)))
+
+
 def _kite(canvas: Canvas, anchor: Point, colour: tuple[int, int, int]) -> None:
     x, y = anchor
     top, mid = y - 130, y - 65
@@ -306,12 +332,18 @@ def draw(spec: StringsSpec, seed: int) -> Drawing:
     shape = _kite if spec.scene is Scene.KITES else _balloon
     for o, anchor in enumerate(anchors):
         shape(canvas, anchor, COLOURS[spec.colours[o]])
-    for h, x in enumerate(_holder_x(len(spec.names))):
-        _child(canvas, x, spec.names[h])
     holder = tied.index(spec.colours.index(spec.target))
+    names = list(spec.names)
+    if spec.post:
+        names.insert(holder, NOBODY)
+    for h, x in enumerate(_holder_x(len(spec.colours))):
+        if spec.post and h == holder:
+            _post(canvas, x + HAND_DX)
+        else:
+            _child(canvas, x, names[h])
     checks = {
         **checks,
         "objects_left_to_right": list(spec.colours),
-        "held_by": [spec.names[tied.index(o)] for o in range(len(tied))],
+        "held_by": [names[tied.index(o)] for o in range(len(tied))],
     }
-    return Drawing(canvas.finish(), spec.names[holder], used, checks)
+    return Drawing(canvas.finish(), names[holder], used, checks)
