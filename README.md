@@ -21,7 +21,7 @@ appear on the public web (contamination, Uniqueness).
 | | |
 |---|---|
 | Competition joined | yes (2026-12-06) |
-| Candidates | 6 drawn and 5 text families screened remotely, all solved and dropped; photos next; remote screens paused (Kaggle quota) |
+| Candidates | 6 drawn and 5 text families screened remotely, all solved and dropped; photos next |
 | Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 75 tests |
 | Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
 
