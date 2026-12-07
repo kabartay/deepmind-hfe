@@ -1,0 +1,32 @@
+category: Spatial Reasoning
+skill: left and right after someone changes from facing you to facing your way
+status: dropped
+human_check: ''
+tags:
+- text
+- perspective
+- C1
+notes: 'IDEAS C1 in text: a person first faces the speaker, then moves so they face the same way. The
+
+  question asks for a side from the moved person''s point of view.
+
+  '
+  Result (run 20261207T145207Z-facing-sides-kaggle, remote, seed only, effort high, 2 draws): 4/4 graded correct (Hydrogen, Sonnet); GPT-6.2 Sol 2 errors (quota). No
+  wrong answer; dropped.
+prompts:
+- name: seed
+  text: Leo and I sit facing each other across a table. The pepper is on my left. Leo gets up, walks round and sits down on my right-hand side, facing the same way as me. Is the pepper on Leo's left or
+    his right? Answer with left or right only.
+  answer: left
+- name: v1
+  text: Mia and I stand facing each other. I hold an umbrella in my right hand. Mia turns round on the spot, so she now faces the same way as me. Is my umbrella on her left side or her right side? Answer
+    with left or right only.
+  answer: right
+- name: v2
+  text: Ben and I sit facing each other at a café table. My cup is on my right. Ben picks up his chair and sits down on my left-hand side, facing the same way as me. Is my cup on Ben's left or his right?
+    Answer with left or right only.
+  answer: right
+- name: v3
+  text: Two children stand face to face. A red ball lies on the ground to the first child's left. The second child walks round and stands just behind the first child, facing the same way. Is the ball on
+    the second child's left or right? Answer with left or right only.
+  answer: left

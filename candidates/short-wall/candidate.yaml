@@ -1,0 +1,27 @@
+category: Mathematical and Quantitative Reasoning
+skill: notice the climber gets out on the first day because one day's climb already exceeds the height
+status: dropped
+human_check: ''
+tags:
+- text
+- familiar-version
+notes: 'Familiar-version bias: the classic climb-and-slip puzzle, but the first day''s climb is already
+
+  higher than the wall or well, so the answer is day 1 every time.
+
+  '
+  Result (run 20261207T145207Z-short-wall-kaggle, remote, seed only, effort high, 2 draws): 6/6 correct (all answered 1). No
+  wrong answer; dropped.
+prompts:
+- name: seed
+  text: A snail sits at the bottom of a 2-metre garden wall. Every day it climbs 3 metres, and every night it slides back 2 metres. On which day does it reach the top? Answer with the number only.
+  answer: '1'
+- name: v1
+  text: A frog is at the bottom of a well 1 metre deep. Each day it jumps up 2 metres; each night it slips back 1 metre. On which day does it get out? Answer with the number only.
+  answer: '1'
+- name: v2
+  text: A caterpillar starts at the bottom of a 30 cm flower stem. It climbs 50 cm each day and slips down 20 cm each night. On which day does it reach the flower? Answer with the number only.
+  answer: '1'
+- name: v3
+  text: A beetle is at the bottom of a hole 1 metre deep. It crawls up 4 metres every day and slides back 3 metres every night. On which day does it get out of the hole? Answer with the number only.
+  answer: '1'

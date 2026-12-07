@@ -32,14 +32,14 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 | # | Skill | Why models may fail | Variants | Status |
 |---|---|---|---|---|
 | B1 | Question presupposes an item or count that is not in the image; correct answer is "none" | models answer the question as asked (organisers' best-performing pattern; must not copy their jars/keys/oranges) | change scene type, the false attribute (count, colour, position), phrasing | drawn `kite-post` (string tied to a post) solved, dropped |
-| B2 | Question asks "which X is Y" where two X are Y (answer: both) | models pick one | change X, Y, which ones qualify | idea |
+| B2 | Question asks "which X is Y" where two X are Y (answer: both) | models pick one | change X, Y, which ones qualify | text `two-answers` solved (seed), dropped |
 
 ## C. Spatial and positional state (text or drawn image)
 
 | # | Skill | Why models may fail | Variants | Status |
 |---|---|---|---|---|
-| C1 | Left/right from the viewer versus from a person facing the viewer in a photo | perspective swaps | change person, pose, object held | idea |
-| C2 | Track one object through a short sequence of everyday moves where one move is described but not done (conditional, planned, cancelled) | models execute every step (the organisers note the light-bulb version is now often solved, so the twist must be fresh) | change objects, which step is void, wording of the void step | idea |
+| C1 | Left/right from the viewer versus from a person facing the viewer in a photo | perspective swaps | change person, pose, object held | text `facing-sides` solved (seed), dropped; photo variant open |
+| C2 | Track one object through a short sequence of everyday moves where one move is described but not done (conditional, planned, cancelled) | models execute every step (the organisers note the light-bulb version is now often solved, so the twist must be fresh) | change objects, which step is void, wording of the void step | text `void-step` solved (seed, Hydrogen only graded), dropped |
 | C3 | Path on a small drawn map or maze: which exit a line reaches | line tracing through crossings | change maze, crossings, labels | drawn `kite-strings`, `kite-braid` (up to 18 crossings) solved, dropped |
 
 ## D. Simple bookkeeping that stays human-easy
