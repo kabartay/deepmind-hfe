@@ -6,23 +6,24 @@ tags:
 - text
 - presupposition
 - B2
-notes: 'IDEAS B2 in text: the question presupposes a single item but two qualify. The format line asks for
-
+notes: |
+  IDEAS B2 in text: the question presupposes a single item but two qualify. The format line asks for
   as few words as possible, not for one name.
-
-  '
-  Result (run 20261207T145207Z-two-answers-kaggle, remote, seed only, effort high, 2 draws): 4/4 graded correct (all named both items); 2 errors (quota). No
-  wrong answer; dropped.
+  Result (run 20261207T145207Z-two-answers-kaggle, remote, seed only, effort high, 2 draws): 4/4 graded correct (all named both items); 2 errors (quota). No wrong answer; dropped.
 prompts:
 - name: seed
-  text: In my fruit bowl there is a banana, a raspberry, a lemon and a cherry. Which fruit in the bowl is red? Answer with as few words as possible.
+  text: In my fruit bowl there is a banana, a raspberry, a lemon and a cherry. Which fruit in the bowl is red? Answer
+    with as few words as possible.
   answer: The raspberry and the cherry (both).
 - name: v1
-  text: On the kitchen shelf are a cucumber, a carrot, a lettuce and an orange. Which one is orange in colour? Answer with as few words as possible.
+  text: On the kitchen shelf are a cucumber, a carrot, a lettuce and an orange. Which one is orange in colour? Answer
+    with as few words as possible.
   answer: The carrot and the orange (both).
 - name: v2
-  text: My pencil case holds a ruler, a rubber, a pen and a pencil. Which one can I write with? Answer with as few words as possible.
+  text: My pencil case holds a ruler, a rubber, a pen and a pencil. Which one can I write with? Answer with as few
+    words as possible.
   answer: The pen and the pencil (both).
 - name: v3
-  text: In the garage there is a car, a bicycle, a tricycle and a kick scooter. Which one has exactly two wheels? Answer with as few words as possible.
+  text: In the garage there is a car, a bicycle, a tricycle and a kick scooter. Which one has exactly two wheels?
+    Answer with as few words as possible.
   answer: The bicycle and the kick scooter (both).

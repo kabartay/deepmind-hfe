@@ -6,27 +6,28 @@ tags:
 - text
 - void-step
 - C2
-notes: 'IDEAS C2: one move is only intended, then abandoned; later moves carry the container the object
-
+notes: |
+  IDEAS C2: one move is only intended, then abandoned; later moves carry the container the object
   was going to go into. Answer is where the object stayed.
-
-  '
-  Result (run 20261207T145207Z-void-step-kaggle, remote, seed only, effort high, 2 draws): 2/2 graded correct (Hydrogen); Sonnet and Sol 4 errors (quota). No
-  wrong answer; dropped.
+  Result (run 20261207T145207Z-void-step-kaggle, remote, seed only, effort high, 2 draws): 2/2 graded correct (Hydrogen); Sonnet and Sol 4 errors (quota). No wrong answer; dropped.
 prompts:
 - name: seed
-  text: Sara's keys were in her jacket pocket. She was about to move them to her handbag when the doorbell rang, and she never got back to it. Afterwards she hung the jacket in the hall, put the handbag
-    in the car and drove to work. Where are her keys? Answer with the place only.
+  text: Sara's keys were in her jacket pocket. She was about to move them to her handbag when the doorbell rang,
+    and she never got back to it. Afterwards she hung the jacket in the hall, put the handbag in the car and drove
+    to work. Where are her keys? Answer with the place only.
   answer: In her jacket pocket, in the hall.
 - name: v1
-  text: Tom's wallet was in his backpack. He meant to put it in his coat pocket, but his phone rang and he forgot. He then put on the coat, left the backpack under his desk and went out for lunch. Where
-    is his wallet? Answer with the place only.
+  text: Tom's wallet was in his backpack. He meant to put it in his coat pocket, but his phone rang and he forgot.
+    He then put on the coat, left the backpack under his desk and went out for lunch. Where is his wallet? Answer
+    with the place only.
   answer: In his backpack, under his desk.
 - name: v2
-  text: Grandma's glasses were on the kitchen table. She was going to take them upstairs, but the kettle boiled and she made tea instead. Then she carried the tea upstairs and sat in bed. Where are her
-    glasses? Answer with the place only.
+  text: Grandma's glasses were on the kitchen table. She was going to take them upstairs, but the kettle boiled
+    and she made tea instead. Then she carried the tea upstairs and sat in bed. Where are her glasses? Answer with
+    the place only.
   answer: On the kitchen table.
 - name: v3
-  text: The spare key was under the front doormat. Dad had planned to hide it in the flowerpot instead, but it started raining, so he went back inside. Later Mum carried the flowerpot to the back garden.
-    Where is the spare key? Answer with the place only.
+  text: The spare key was under the front doormat. Dad had planned to hide it in the flowerpot instead, but it started
+    raining, so he went back inside. Later Mum carried the flowerpot to the back garden. Where is the spare key?
+    Answer with the place only.
   answer: Under the front doormat.

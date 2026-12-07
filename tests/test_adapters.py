@@ -20,6 +20,7 @@ from hfe26.adapters.proxy import (
 )
 from hfe26.application.ports import ConfigError, ModelCallError, RefusalError
 from hfe26.domain.candidate import AnswerKind
+from hfe26.domain.lint import Severity, lint
 from hfe26.domain.report import Draw, Outcome, ScreenReport
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -244,3 +245,14 @@ def test_summary_marks_undefined_pass4() -> None:
 
     draws = tuple(Draw("m", "seed", i, Outcome.CORRECT, "3", "") for i in range(2))
     assert "n/a (< 4 draws)" in render_summary(ScreenReport("c", "kaggle", draws), "run")
+
+
+def test_every_committed_candidate_loads_and_lints_without_errors() -> None:
+    """A hand-edited candidate.yaml that no longer parses must fail the gates, not the next screen."""
+
+    repo = YamlCandidates(Path(__file__).resolve().parents[1] / "candidates")
+    ids = repo.ids()
+    assert ids
+    for candidate_id in ids:
+        errors = [f for f in lint(repo.load(candidate_id)) if f.severity is Severity.ERROR]
+        assert errors == [], (candidate_id, errors)

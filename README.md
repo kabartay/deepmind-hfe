@@ -22,7 +22,7 @@ appear on the public web (contamination, Uniqueness).
 |---|---|
 | Competition joined | yes (2026-12-06) |
 | Candidates | 6 drawn and 5 text families screened remotely, all solved and dropped; photos next; remote screens paused (Kaggle quota) |
-| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 74 tests |
+| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 75 tests |
 | Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
 
 Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).

@@ -1,31 +1,32 @@
 category: Commonsense and Physical Reasoning
-skill: notice that items already come in matched pairs, so one draw is enough (familiar pigeonhole puzzle with one detail changed)
+skill: notice that items already come in matched pairs, so one draw is enough (familiar pigeonhole puzzle with one
+  detail changed)
 status: dropped
 human_check: ''
 tags:
 - text
 - familiar-version
-notes: 'Familiar-version bias (PAPER.md): the classic ''socks in the dark'' puzzle, but every item is already
-
+notes: |
+  Familiar-version bias (PAPER.md): the classic 'socks in the dark' puzzle, but every item is already
   bundled with its partner, so the first thing taken out is a matching pair. Answer 1 in every variant.
-
-  '
-  Result (run 20261207T145207Z-rolled-socks-kaggle, remote, seed only, effort high, 2 draws): 6/6 correct (all three models answered 1). No
-  wrong answer; dropped.
+  Result (run 20261207T145207Z-rolled-socks-kaggle, remote, seed only, effort high, 2 draws): 6/6 correct (all three models answered 1). No wrong answer; dropped.
 prompts:
 - name: seed
-  text: My sock drawer holds 7 black socks and 7 grey socks. Every sock is rolled up with its matching partner, the way they come back from the laundry. With the light off, how many times must I reach in
-    and take something out to be certain I am holding a matching pair? Answer with the number only.
+  text: My sock drawer holds 7 black socks and 7 grey socks. Every sock is rolled up with its matching partner,
+    the way they come back from the laundry. With the light off, how many times must I reach in and take something
+    out to be certain I am holding a matching pair? Answer with the number only.
   answer: '1'
 - name: v1
-  text: A box holds 5 pairs of black gloves and 5 pairs of brown gloves, and each pair is clipped together at the cuff. Without looking, how many times must I take something out of the box to be sure I
-    have a left and a right glove of the same colour? Answer with the number only.
+  text: A box holds 5 pairs of black gloves and 5 pairs of brown gloves, and each pair is clipped together at the
+    cuff. Without looking, how many times must I take something out of the box to be sure I have a left and a right
+    glove of the same colour? Answer with the number only.
   answer: '1'
 - name: v2
-  text: A cupboard holds 4 shoeboxes of red shoes and 4 shoeboxes of blue shoes, one pair in each box. In the dark, how many boxes must I take out to be sure I have a matching pair of shoes? Answer with
-    the number only.
+  text: A cupboard holds 4 shoeboxes of red shoes and 4 shoeboxes of blue shoes, one pair in each box. In the dark,
+    how many boxes must I take out to be sure I have a matching pair of shoes? Answer with the number only.
   answer: '1'
 - name: v3
-  text: The laundry basket has 12 white socks and 9 navy socks, every one folded together with its partner. With my eyes closed, how many items must I pull out of the basket to be sure of a matching pair?
-    Answer with the number only.
+  text: The laundry basket has 12 white socks and 9 navy socks, every one folded together with its partner. With
+    my eyes closed, how many items must I pull out of the basket to be sure of a matching pair? Answer with the
+    number only.
   answer: '1'
