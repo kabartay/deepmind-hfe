@@ -41,6 +41,15 @@ prints the seed used, the answer key and the check numbers. Same arguments, same
 seeds of one family 1000 apart so variants get different layouts, then look at every image and trace the
 key by hand.
 
+## Owner's photos (A1, C1)
+
+```bash
+.venv/bin/python -m scripts.import_photo ~/Desktop/IMG_1234.HEIC candidates/<id>/seed.jpg   # upright, no metadata, <= 2400 px
+```
+
+Removes every metadata field (GPS, camera, time), applies the EXIF rotation, caps the longest side at
+2400 px and writes JPEG quality 90. The answer key is the owner's own count, written before screening.
+
 ## Local screen (model proxy; ask the owner first, CLAUDE.md)
 
 ```bash

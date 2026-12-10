@@ -149,3 +149,28 @@ def test_committed_balloon_image_rebuilds_byte_for_byte(tmp_path: Path) -> None:
     args = ["strings", "--scene", "balloons", "--names", "Lily,Sam,Nora,Jack", "--colours", "yellow,red,blue,green"]
     assert cli.main([*args, "--target", "blue", "--seed", "3000", "--out", str(out)]) == 0
     assert out.read_bytes() == committed.read_bytes()
+
+
+class TestImportPhoto:
+    def test_strips_metadata_turns_upright_and_caps_size(self, tmp_path: Path) -> None:
+        from PIL import Image
+
+        from scripts.import_photo import import_photo
+
+        src = tmp_path / "IMG.jpg"
+        exif = Image.Exif()
+        exif[0x0112] = 6  # orientation: rotate 90 degrees clockwise to view
+        exif[0x010F] = "PhoneMaker"
+        Image.new("RGB", (3000, 1000), (200, 50, 50)).save(src, exif=exif.tobytes())
+        out = tmp_path / "cand" / "seed.jpg"
+        assert import_photo(src, out) == (800, 2400)
+        with Image.open(out) as img:
+            assert img.size == (800, 2400)
+            assert not img.getexif()
+            assert "exif" not in img.info
+
+    def test_rejects_non_jpeg_output(self, tmp_path: Path) -> None:
+        from scripts.import_photo import import_photo
+
+        with pytest.raises(ValueError, match=r"\.jpg"):
+            import_photo(tmp_path / "a.jpg", tmp_path / "a.png")
