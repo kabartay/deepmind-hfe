@@ -9,7 +9,8 @@ notes: |
   Keys from the owner 2026-12-15: seed 2 forks (confirmed), v1 2 spoons (a small one under a big one), v2 4 forks.
   Result 20261215T213626Z-stacked-cutlery-kaggle (remote, 2 draws): seed 0/6 correct; v2 Hydrogen 1/2, Sonnet 0/2, Sol 0/2; v1 Sol 0/2. Owner: offset about 0.7 mm, so seed needs a human check. v2 recommended as a final.
   Sandbox 2026-12-15 (owner): v2 Hydrogen error, Sonnet 3, Sol 3, submitted; seed Hydrogen 2, Sonnet 1, Sol 1,
-  submitted. Official run: v2 GPT-6.2 Sol failed 4/4 attempts (answered 3). Both v2 and seed selected
+  submitted. Official run: v2 GPT-6.2 Sol failed 4/4 attempts (answered 3); seed Models failed 3/3,
+  attempts 2/3, 2/3, 3/3, 2/3. Both v2 and seed selected
   as the 2 finals by the owner on 2026-12-15.
 prompts:
   - name: seed
