@@ -1,0 +1,14 @@
+category: Object Counting (Vision)
+skill: count the forks in a heap of spoons and forks, several half-hidden
+status: screened
+human_check: ""
+tags: [image, photo, counting, occlusion, A1]
+notes: |
+  IDEAS A1, photo variant. Owner's own photo taken 2026-12-15 (original ~/Desktop/hfe-photos/1000062781.jpg),
+  imported with scripts/import_photo.py (metadata removed, 2400 px). Key confirmed by the owner 2026-12-15: 6 forks (5 lying flat, 1 at an angle).
+  Result 20261215T213052Z-fork-heap-kaggle (remote, 2 draws): Sonnet 0/2 (said 7); Hydrogen, Sol 2/2. Backup.
+prompts:
+  - name: seed
+    text: How many forks are in this pile? Answer with the number only.
+    image: seed.jpg
+    answer: "6"

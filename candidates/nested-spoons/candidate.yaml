@@ -1,0 +1,30 @@
+category: Object Counting (Vision)
+skill: count spoons nested inside each other, where one spoon hides most of another
+status: dropped
+human_check: ""
+tags: [image, photo, counting, occlusion, nested, A1]
+notes: |
+  IDEAS A1 (counting with occlusion), photo variant. Owner's own photos taken 2026-12-15, imported with
+  scripts/import_photo.py (metadata removed, 2400 px). Originals: ~/Desktop/hfe-photos (seed 1000062783,
+  v1 1000062784, v2 1000062785, v3 1000062786).
+  Keys confirmed by the owner 2026-12-15 (own count of what was put down): seed 2 (small spoon inside a
+  big one), v1 2 (one big spoon on top of one small spoon), v2 3 (three small spoons overlapped),
+  v3 5 (four small spoons fanned plus one apart).
+  Result 20261215T212209Z-nested-spoons-kaggle (remote, 2 draws): 24/24 correct. Dropped.
+prompts:
+  - name: seed
+    text: How many spoons are in this photo? Answer with the number only.
+    image: seed.jpg
+    answer: "2"
+  - name: v1
+    text: I put the spoons down on the table. How many spoons are there? Answer with the number only.
+    image: v1.jpg
+    answer: "2"
+  - name: v2
+    text: How many spoons are lying on the table? Answer with the number only.
+    image: v2.jpg
+    answer: "3"
+  - name: v3
+    text: Count the spoons in this photo. Answer with the number only.
+    image: v3.jpg
+    answer: "5"

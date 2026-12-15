@@ -1,0 +1,29 @@
+category: Object Counting (Vision)
+skill: count cutlery when one piece lies on top of another and hides it
+status: screened
+human_check: ""
+tags: [image, photo, counting, occlusion, A1]
+notes: |
+  IDEAS A1 (counting with occlusion), photo variant. Owner's own photos taken 2026-12-15, imported with
+  scripts/import_photo.py (metadata removed, 2400 px). Originals ~/Desktop/hfe-photos: seed 1000062794,
+  v1 1000062795, v2 1000062789, v3 1000062790.
+  Keys confirmed by the owner 2026-12-15: seed 1 spoon (under a fork), v1 2 spoons (one beside, one under
+  the fork), v2 2 forks (stacked), v3 4 forks (two stacks of two).
+  Result 20261215T212918Z-hidden-cutlery-kaggle (remote, 2 draws): v3 fails Sonnet 0/2 and Sol 0/2 (said 3); Hydrogen 2/2. v2 Sonnet 1/2. seed, v1 all correct. v3 recommended as a final.
+prompts:
+  - name: seed
+    text: How many spoons are in this photo? Answer with the number only.
+    image: seed.jpg
+    answer: "1"
+  - name: v1
+    text: How many spoons are on the table? Answer with the number only.
+    image: v1.jpg
+    answer: "2"
+  - name: v2
+    text: How many forks are on the table? Answer with the number only.
+    image: v2.jpg
+    answer: "2"
+  - name: v3
+    text: How many forks are in this photo? Answer with the number only.
+    image: v3.jpg
+    answer: "4"
