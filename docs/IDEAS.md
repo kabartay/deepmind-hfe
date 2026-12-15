@@ -21,7 +21,7 @@ whose local screen is solved by Claude Sonnet 5 on most draws.
 
 | # | Skill | Why models may fail | Variants | Status |
 |---|---|---|---|---|
-| A1 | Count objects that touch or overlap in a real photo (own photo, everyday items) | counting dense or overlapping items is a known weakness; priors pull toward typical counts | change object type, count (6-12), arrangement, lighting | drawn `cup-rings`, `cup-rings-dense` (up to 26 rings) solved, dropped; photo variant next |
+| A1 | Count objects that touch or overlap in a real photo (own photo, everyday items) | counting dense or overlapping items is a known weakness; priors pull toward typical counts | change object type, count (6-12), arrangement, lighting | drawn `cup-rings`, `cup-rings-dense` solved; photos: `nested-spoons` solved, `hidden-cutlery` and `fork-heap` partly failed, `stacked-cutlery` failed: **finals** |
 | A2 | Read which item an arrow, finger or pointer actually indicates when the arrow is slightly off the obvious target | models snap to the salient object | move the arrow, swap objects, change pointer type | drawn `arrow-house` solved, dropped |
 | A3 | Colour of a small marked element in a scene where the expected colour differs (e.g. an object painted an unusual colour) | priors about typical colours | change object, colour, position | idea |
 | A4 | Compare lengths or sizes in a drawing where perspective cues mislead little for humans but a lot for models | drawn exactly by script, so the key is certain | change shapes, ratios, positions | idea |

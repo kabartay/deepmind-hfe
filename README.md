@@ -18,19 +18,21 @@ appear on the public web (contamination, Uniqueness).
 
 ## Status
 
+**Submitted.** Finals selected 2026-12-15: two owner photos of forks stacked almost exactly on top of
+each other (stacked-cutlery seed and v2). The 2-fork task failed all 3 models in the official run.
+Outcome, gaps and lessons: [docs/DESIGN.md](docs/DESIGN.md) section 5.
+
 | | |
 |---|---|
-| Competition joined | yes (2026-12-06) |
-| Candidates | Finals selected 2026-12-15: stacked-cutlery v2 (4 forks) and seed (2 forks), owner photos; earlier drawn and text families solved and dropped |
-| Screens | local (proxy) and remote (exact sandbox models + official judge) both checked live 2026-12-06; 75 tests |
-| Deadline | 2026-12-15 23:59 UTC (select 2 final tasks) |
-
-Every decision and result is logged in [docs/DESIGN.md](docs/DESIGN.md).
+| Families screened | 11 drawn and text (all solved, dropped); 4 photo (stacked cutlery fails) |
+| Tests | 77 |
+| Deadline | 2026-12-15 23:59 UTC, passed |
 
 ## How a task gets made
 
-1. **Idea** from a failure mode in [docs/IDEAS.md](docs/IDEAS.md), written as a family of a seed and 3
-   variants in `candidates/<id>/candidate.yaml`, with own photos or images drawn by script.
+1. **Idea** from a failure mode in [docs/IDEAS.md](docs/IDEAS.md), written as a seed and 3 variants in
+   `candidates/<id>/candidate.yaml`. Images are owner photos (`python -m scripts.import_photo`) or
+   scripted drawings.
 2. **Lint** (`python -m hfe26 lint <id>`) checks it against the organisers' four criteria and rejection
    list: unknown category, no answer format, rubric without a wrong case, off-limits or viral wording,
    missing image, no human check.

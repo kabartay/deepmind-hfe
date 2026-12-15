@@ -18,3 +18,5 @@ __pycache__/
 .claude/
 # local-only check candidates built from the public split (competition data: never committed)
 /candidates/_local*/
+# raw imports of owner photos before they are assigned to a candidate (originals stay on the owner's machine)
+/candidates/cutlery/

@@ -6,19 +6,15 @@ MEASURED (run name), ESTIMATED (basis), or a quoted source. Candidate prompts ar
 
 ## 1. Problem
 
-Write 2 tasks that (a) most adults answer correctly in 1-2 minutes with pen and paper, (b) Gemini 4
-Hydrogen, Claude Sonnet 5.5 and GPT-6.2 Sol fail, (c) keep failing when reworded or re-imaged, and (d)
-resemble nothing public or submitted by others. Human reviewers judge only the 2 selected tasks, on all
-four criteria. The time limit is 2026-12-15 23:59 UTC, 9 days from the start.
+Write 2 tasks that (a) most adults solve in 1-2 minutes without tools, (b) Gemini 4 Hydrogen, Claude
+Sonnet 5.5 and GPT-6.2 Sol fail, (c) keep failing when reworded or re-imaged, and (d) resemble nothing
+public. Human reviewers judge only the 2 selected tasks, on all four criteria. Deadline 2026-12-15
+23:59 UTC.
 
-Two constraints shape the plan:
-
-- **The strongest sandbox model is strong.** GPT-6.2 Sol has family pass^4 of 0.875 on the HFE holdout
-  (DATA.md), so most simple ideas will be solved by at least one model. We need many cheap attempts and
-  a fast way to discard ideas.
-- **Rejection is by humans.** A 3/3 that is ambiguous, tricky, AI-imaged or near a known prompt is
-  worthless. Quality control (lint, human check, reading every response) matters as much as the fail
-  count.
+- **The models are strong.** GPT-6.2 Sol reaches family pass^4 0.875 on the HFE holdout (DATA.md), so
+  most ideas get solved. We needed many cheap attempts and a fast way to discard them.
+- **Humans reject.** An ambiguous, tricky or AI-imaged 3/3 is worthless, so quality checks matter as much
+  as the fail count.
 
 ## 2. Plan
 
@@ -26,13 +22,13 @@ Two constraints shape the plan:
 |---|---|---|
 | Repo, rules, forum, data facts, local screen | openspec `establish-screening-pipeline` | done 2026-12-06 |
 | Owner joins the competition | SUBMISSION.md step 1 | done 2026-12-06 |
-| Idea backlog by failure mode | IDEAS.md | first version 2026-12-06; re-ranked by the tech paper (D9) |
-| Tech paper read | PAPER.md | done 2026-12-06 |
-| Image tooling: scripted drawings with an exact answer key | openspec `add-drawn-images` | built 2026-12-06 (D11) |
-| Remote screen on the sandbox models via Kaggle benchmark tasks | openspec `add-remote-screen` | built and checked live 2026-12-06 (D10) |
-| Draft 6-10 candidate families, lint, local screen | `candidates/` | open |
-| Human checks, sandbox submissions, read responses | owner, SUBMISSION.md | open |
-| Select 2 finals | owner, by 2026-12-15 | open |
+| Idea backlog, re-ranked by the tech paper | IDEAS.md, PAPER.md (D9) | done 2026-12-06 |
+| Scripted drawings with exact keys | openspec `add-drawn-images` (D11) | done 2026-12-06 |
+| Remote screen on the sandbox models | openspec `add-remote-screen` (D10) | done 2026-12-06 |
+| Drawn and text families | `candidates/` | 11 families screened 2026-12-06/07, all solved, dropped |
+| Owner photos | `scripts/import_photo.py`, `candidates/` | 4 families screened 2026-12-15; stacked cutlery fails |
+| Sandbox submissions | owner, SUBMISSION.md | 2 submitted 2026-12-15 |
+| Select 2 finals | owner (D12) | done 2026-12-15 |
 
 ## 3. Decisions
 
@@ -49,6 +45,7 @@ Two constraints shape the plan:
 | D10 | 2026-12-06 | Remote screen (`python -m hfe26 remote`) is the main filter before the sandbox: a private Kaggle benchmark task per family runs on the **exact sandbox models** (Kaggle slugs `gemini-4-hydrogen`, `claude-sonnet-5-5-default`, `gpt-6.2-sol`) and on the **official judge** (`google/gemini-3.1-pro-preview`), with n draws in fresh chats and reasoning `high`. The local proxy screen stays for quick, free checks on weaker models. Tasks are never published; slugs start with `hfe26-` | owner yes 2026-12-06; measured: creation ~2 min, runs 3-7 s per model, cost by Kaggle's counters ~USD 0.001-0.005 per model call plus ~USD 0.002 per judge call (so a full family, 72 + 72 calls, is ESTIMATED under USD 1); every task creation also runs once on the default model (Gemini 3.8 Flash) | runs `20261206T183015Z-_local-check-kaggle`, task `hfe26-local-check` v1-v2 |
 | D11 | 2026-12-06 | Drawn images first, photos later (owner 2026-12-06). Generators in `scripts/drawings/` (tangled strings C3, arrow to a house A2, overlapping cup rings A1) give the key by construction and reject layouts a person could misread (flat crossings, strings running together, three-way junctions, near-coincident rings); every image is still checked by eye | owner: "start with drawings, I'll take photos later"; D7 (no AI images); D9 (the paper's 46% QA removal for ambiguity) | `tests/test_drawings.py`; `candidates/*/draw.sh` |
 | D9 | 2026-12-06 | Priority targets from the tech paper: vision tasks on position, direction or path in an image and on counting with occlusion; answers checkable at a glance; variants keep the hard element; every candidate gets an ambiguity review by someone who did not write it. Avoid analogical, probabilistic and calendar tasks | 73% of wrong answers are visual (31% position/direction/path, 23% counting); thinking adds only +1.9 to +5.7 pp on vision subcategories vs +26 to +30 pp on symbolic ones; humans are most accurate on vision; the organisers' own QA removed 46% of families for ambiguity or wrong keys; the three avoided subcategories had no surviving families | docs/PAPER.md (sections 2.5, 4.5, 4.6, Table A3) |
+| D12 | 2026-12-15 | Finals: stacked-cutlery v2 (4 forks) and seed (2 forks). Both test the same skill, counting stacked forks, against D5 | it was the only family that failed in the sandbox; hidden-cutlery v3 failed only 1/3 there; no time left for a second skill | section 4 rows of 2026-12-15 |
 
 ## 4. Results
 
@@ -84,12 +81,22 @@ correct/graded draws per model.
 | 2026-12-06 | public check (same prompt) | `20261206T183015Z-_local-check-kaggle` (remote, effort high) | gemini-4-hydrogen, claude-sonnet-5-5-default, gpt-6.2-sol, 1 draw each; official judge | 1/1 correct on all three (MEASURED); output tokens 383 / 279 / 66 | plumbing check of the remote route; no reasoning traces returned (open question 3) |
 | 2026-12-06 | public check (public split, Spatial and Topological Reasoning seed; local only, gitignored) | `20261206T182310Z-_local-check-proxy` | anthropic/claude-sonnet-5@default, 1 draw; judge gemini-3-flash-preview | 1/1 correct (MEASURED); 29 input / 556 output tokens | plumbing check: proxy URL layout, adaptive thinking and judge reply all work; answer and verdict checked by hand |
 
-## 5. Open questions
+## 5. Outcome and lessons
 
-- Does the local proxy key draw on the same daily quota as the sandbox? Unknown; ask on the forum or
-  measure (the owner sees the sandbox limit). Until known, local screens stay small (`--models quick`,
-  `--draws 2` on the seed first).
-- Is the sandbox's "model failed" one draw or several? Unknown; the official protocol uses 6.
-- Does `reasoning="high"` in `kaggle_benchmarks` reach the models? On the public check no reasoning
-  traces came back and GPT-6.2 Sol used 66 output tokens (54 at the default). Check on a harder prompt by
-  comparing output tokens at `--effort low` and `--effort high`. The sandbox's own effort is unknown too.
+- **Finals** (D12): stacked-cutlery seed, official Models failed 3/3 (attempts 2/3, 2/3, 3/3, 2/3); v2,
+  GPT-6.2 Sol failed 4/4 attempts (answered 3), other models still running at selection.
+- **Gaps:** no human check was run (D6 not met); both finals test one skill (D5 not met); the stacked
+  forks are offset by about 0.7 mm (owner), so a judge may find the second fork hard to see.
+- **What failed the models:** only physical occlusion in real photos, here near-exact stacking. Clean
+  scripted drawings (141/144 correct) and text traps (30/30 correct) were solved.
+- **Sandbox checks:** read every response. A run without the image attached produced fake failures
+  ("no image", a guessed number). Select is disabled while the official run is in progress, which takes
+  10-20 minutes.
+
+## 6. Open questions
+
+- Does the local proxy key share the sandbox's daily quota? Unknown. The sandbox shows its own quota
+  (USD 10 per day) in the submit form.
+- Does `reasoning="high"` in `kaggle_benchmarks` reach the models? Unknown; the sandbox's effort is
+  unknown too.
+- The official run gives each model 4 attempts (sandbox, 2026-12-15); our screens used 2 draws.
