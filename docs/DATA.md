@@ -80,6 +80,23 @@ The tech paper's Table 4 (PAPER.md) gives family pass^4 at highest effort: GPT-6
 families consistently"; the announcement says 18 models, top-5 average 85.6%). The leaderboard has been
 updated since; we quote each figure with its source.
 
+## Official evaluation (benchmark page, read 2026-12-16)
+
+Details not covered above or in PAPER.md:
+
+- **Container:** Harbor, 2 CPUs, 8 GB RAM, no GPU, network only to the Kaggle Model Proxy. Up to
+  3,600 s per 6-draw task, 1,200 s per API call, 900 s for grading.
+- **Sampling:** 6 draws per prompt at temperature 1.0, up to 128,000 output tokens per draw (65,536 on
+  Gemini 3.x). Effort: max on Claude 5.5 and GPT-5.6 Sol, xhigh on GPT-6.x, high on all Gemini models.
+- **Scoring one prompt (pass^4 from 6 draws):** 6/6 correct scores 1.0, 5/6 scores 0.333, 4/6 scores
+  0.067, 3/6 or fewer scores 0. A refusal, an empty answer or a truncated answer counts as wrong, with
+  no retry.
+- **Images:** Gemini and OpenAI get the raw bytes; Anthropic gets a Lanczos resize only above 3.6 MB or
+  8,000 px. Our `hfe26/adapters/images.py` does the same. 2 of the 316 image prompts use two images.
+- **Agreement with the paper:** Spearman 0.98 across the 16 leaderboard models. Claude Opus 5.5 scores
+  70.0% here against 63.0% in the paper, mostly from fewer refusals (0.18% against 1.62%).
+- **Humans:** lowest subcategory accuracy is Logical Deduction (59.4%), across 315 candidate seeds.
+
 ## Model access from this machine (2026-12-06)
 
 `kaggle benchmarks tasks models` lists 38 models, the sandbox three among them, for remote benchmark task
