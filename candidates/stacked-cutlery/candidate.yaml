@@ -1,6 +1,6 @@
 category: Object Counting (Vision)
 skill: count cutlery stacked almost exactly on top of each other, where only a thin second edge shows
-status: screened
+status: submitted
 human_check: ""
 tags: [image, photo, counting, occlusion, stacked, A1]
 notes: |
@@ -8,6 +8,8 @@ notes: |
   (metadata removed, 2400 px). Originals ~/Desktop/hfe-photos: seed 1000062802, v1 1000062803, v2 1000062804.
   Keys from the owner 2026-12-15: seed 2 forks (confirmed), v1 2 spoons (a small one under a big one), v2 4 forks.
   Result 20261215T213626Z-stacked-cutlery-kaggle (remote, 2 draws): seed 0/6 correct; v2 Hydrogen 1/2, Sonnet 0/2, Sol 0/2; v1 Sol 0/2. Owner: offset about 0.7 mm, so seed needs a human check. v2 recommended as a final.
+  Sandbox 2026-12-15 (owner): v2 Hydrogen error, Sonnet 3, Sol 3, submitted; seed Hydrogen 2, Sonnet 1, Sol 1,
+  submitted. Both to be selected as finals once the official runs finish.
 prompts:
   - name: seed
     text: How many forks are in this photo? Answer with the number only.

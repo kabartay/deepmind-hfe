@@ -10,6 +10,7 @@ notes: |
   Keys confirmed by the owner 2026-12-15: seed 1 spoon (under a fork), v1 2 spoons (one beside, one under
   the fork), v2 2 forks (stacked), v3 4 forks (two stacks of two).
   Result 20261215T212918Z-hidden-cutlery-kaggle (remote, 2 draws): v3 fails Sonnet 0/2 and Sol 0/2 (said 3); Hydrogen 2/2. v2 Sonnet 1/2. seed, v1 all correct. v3 recommended as a final.
+  Sandbox 2026-12-15 (owner): v3 Hydrogen 4, Sonnet 4, Sol 3 (1/3). Not submitted; replaced by stacked-cutlery seed.
 prompts:
   - name: seed
     text: How many spoons are in this photo? Answer with the number only.
