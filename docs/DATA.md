@@ -80,6 +80,14 @@ The tech paper's Table 4 (PAPER.md) gives family pass^4 at highest effort: GPT-6
 families consistently"; the announcement says 18 models, top-5 average 85.6%). The leaderboard has been
 updated since; we quote each figure with its source.
 
+## Licences and citation
+
+- Benchmark (https://www.kaggle.com/benchmarks/deepmind/hfe): Apache 2.0.
+- Public split (deepmind/hfe-public): CC-BY-4.0. It is the source of the judge prompt and request
+  code we adapted (NOTICE).
+- Cite as: Google DeepMind. Humanity's First Exam: Measuring the Reliability Floor of LLMs.
+  https://www.kaggle.com/benchmarks/deepmind/hfe, 2026.
+
 ## Official evaluation (benchmark page, read 2026-12-16)
 
 Details not covered above or in PAPER.md:
