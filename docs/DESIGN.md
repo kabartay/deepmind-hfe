@@ -77,14 +77,14 @@ correct/graded draws per model.
 | 2026-12-15 | sandbox: stacked-cutlery v2 (4 forks) | owner sandbox run, image attached on the second try (first run had no image: Hydrogen and Sonnet said no image, Sol guessed 6) | all three | Hydrogen error, Sonnet 3, Sol 3 (MEASURED, owner paste) | submitted 2026-12-15 ~22:30 UTC |
 | 2026-12-15 | sandbox: hidden-cutlery v3 (4 forks) | owner sandbox run | all three | Hydrogen 4, Sonnet 4, Sol 3: 1/3 failed (MEASURED, owner paste) | not submitted; swapped for stacked-cutlery seed |
 | 2026-12-15 | sandbox: stacked-cutlery seed (2 forks) | owner sandbox run | all three | Hydrogen 2, Sonnet 1, Sol 1: 2/3 failed (MEASURED, owner paste) | submitted 2026-12-15 ~22:40 UTC; official runs in progress; to be selected as the 2 finals with v2 |
-| 2026-12-15 | finals | official runs | v2: GPT-6.2 Sol 4/4 attempts failed (answered 3), others pending; seed: Models failed 3/3, attempts 2/3, 2/3, 3/3, 2/3 (9 of 12 model attempts failed) | stacked-cutlery v2 (4 forks) and seed (2 forks) selected by the owner before the deadline (MEASURED, owner report) | final |
+| 2026-12-15 | finals | official runs | v2: Models failed 2/3, attempts 2/3 in all four (8 of 12 model attempts failed; GPT-6.2 Sol 4/4, answered 3); seed: Models failed 3/3, attempts 2/3, 2/3, 3/3, 2/3 (9 of 12 model attempts failed) | stacked-cutlery v2 (4 forks) and seed (2 forks) selected by the owner before the deadline (MEASURED, owner report) | final |
 | 2026-12-06 | public check (same prompt) | `20261206T183015Z-_local-check-kaggle` (remote, effort high) | gemini-4-hydrogen, claude-sonnet-5-5-default, gpt-6.2-sol, 1 draw each; official judge | 1/1 correct on all three (MEASURED); output tokens 383 / 279 / 66 | plumbing check of the remote route; no reasoning traces returned (open question 3) |
 | 2026-12-06 | public check (public split, Spatial and Topological Reasoning seed; local only, gitignored) | `20261206T182310Z-_local-check-proxy` | anthropic/claude-sonnet-5@default, 1 draw; judge gemini-3-flash-preview | 1/1 correct (MEASURED); 29 input / 556 output tokens | plumbing check: proxy URL layout, adaptive thinking and judge reply all work; answer and verdict checked by hand |
 
 ## 5. Outcome and lessons
 
 - **Finals** (D12): stacked-cutlery seed, official Models failed 3/3 (attempts 2/3, 2/3, 3/3, 2/3); v2,
-  GPT-6.2 Sol failed 4/4 attempts (answered 3), other models still running at selection.
+  official Models failed 2/3 (2/3 in each of the 4 attempts; GPT-6.2 Sol answered 3 every time).
 - **Gaps:** no human check was run (D6 not met); both finals test one skill (D5 not met); the stacked
   forks are offset by about 0.7 mm (owner), so a judge may find the second fork hard to see.
 - **What failed the models:** only physical occlusion in real photos, here near-exact stacking. Clean

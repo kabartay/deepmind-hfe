@@ -19,7 +19,7 @@ appear on the public web (contamination, Uniqueness).
 ## Status
 
 **Submitted.** Finals selected 2026-12-15: two owner photos of forks stacked almost exactly on top of
-each other (stacked-cutlery seed and v2). The 2-fork task failed all 3 models in the official run.
+each other (stacked-cutlery seed and v2). Official runs: the 2-fork task failed 3/3 models, the 4-fork task 2/3.
 Outcome, gaps and lessons: [docs/DESIGN.md](docs/DESIGN.md) section 5.
 
 | | |
