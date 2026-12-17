@@ -26,6 +26,7 @@ domain      candidate.py (family, prompts, answers, 20 categories), metrics.py (
 |---|---|
 | `scripts/draw.py`, `scripts/drawings/` | scripted drawings with the answer key by construction (D11) |
 | `scripts/import_photo.py` | owner's photos: upright, metadata removed, resized |
+| `scripts/readme_assets.py` | README logo, banner and results chart (`docs/assets/`) |
 | `scripts/fetch_refs.sh` | download the public split and the Kaggle pages (local only) |
 
 ## Ports

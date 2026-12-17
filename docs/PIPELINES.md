@@ -51,6 +51,15 @@ Removes every metadata field (GPS, camera, time), applies the EXIF rotation, cap
 2400 px (`--max-side N` to change) and writes JPEG quality 90. HEIC files need macOS (`sips`). Look at the
 result before screening. The answer key is the owner's own count, written before screening.
 
+## README images
+
+```bash
+.venv/bin/python -m scripts.readme_assets      # logo, banner, results chart into docs/assets/
+```
+
+The chart counts are copied from docs/DESIGN.md section 4; a test checks the totals and that the files are
+current.
+
 ## Local screen (model proxy; ask the owner first, CLAUDE.md)
 
 ```bash

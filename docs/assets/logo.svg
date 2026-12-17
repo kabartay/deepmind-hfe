@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="hfe26 logo: a fork with a second fork hidden beneath it">
+<rect width="256" height="256" rx="56" fill="#1f1a14"/>
+<clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath>
+<g clip-path="url(#tile)">
+<path d="M-46,0 C-50,60 -52,110 -50,150 C-48,200 -22,214 -15,250 C-10,290 -14,360 -22,470 C-27,540 -28,600 0,600 C28,600 27,540 22,470 C14,360 10,290 15,250 C22,214 48,200 50,150 C52,110 50,60 46,0 C42,-8 38,-4 37,4 L31,118 C30,130 20,130 19,118 L18,4 C17,-6 11,-6 10,4 L7,118 C6,130 -6,130 -7,118 L-10,4 C-11,-6 -17,-6 -18,4 L-19,118 C-20,130 -30,130 -31,118 L-37,4 C-38,-4 -42,-8 -46,0 Z" transform="translate(148 40) rotate(14) scale(0.98)" fill="#a87a30" stroke="#1f1a14" stroke-width="2.04" stroke-linejoin="round"/>
+<path d="M-46,0 C-50,60 -52,110 -50,150 C-48,200 -22,214 -15,250 C-10,290 -14,360 -22,470 C-27,540 -28,600 0,600 C28,600 27,540 22,470 C14,360 10,290 15,250 C22,214 48,200 50,150 C52,110 50,60 46,0 C42,-8 38,-4 37,4 L31,118 C30,130 20,130 19,118 L18,4 C17,-6 11,-6 10,4 L7,118 C6,130 -6,130 -7,118 L-10,4 C-11,-6 -17,-6 -18,4 L-19,118 C-20,130 -30,130 -31,118 L-37,4 C-38,-4 -42,-8 -46,0 Z" transform="translate(170 34) rotate(14) scale(0.98)" fill="#f2cf87" stroke="#1f1a14" stroke-width="2.04" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 613" width="900" height="613" role="img" aria-label="Bar chart: correct answers per task family; stacked-cutlery is lowest at 5 of 18">
+<rect width="900" height="613" rx="12" fill="#0d1117"/>
+<g font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14">
+<text x="24" y="34" font-size="18" font-weight="600" fill="#f0ece4">Hidden objects in real photos were the hardest</text>
+<text x="24" y="56" fill="#a39c90">Correct answers per task family, three models together, our screens</text>
+<line x1="210" x2="210" y1="76" y2="591" stroke="#2a2f37"/>
+<line x1="760" x2="760" y1="76" y2="591" stroke="#2a2f37"/>
+<text x="24" y="92" font-size="14" font-weight="600" fill="#f0ece4">Scripted drawings</text>
+<text x="196" y="119" text-anchor="end" font-weight="400" fill="#a39c90">arrow-house</text>
+<path d="M210,107 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="119" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="119" text-anchor="end" fill="#a39c90">24 of 24</text>
+<text x="196" y="146" text-anchor="end" font-weight="400" fill="#a39c90">cup-rings</text>
+<path d="M210,134 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="146" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="146" text-anchor="end" fill="#a39c90">24 of 24</text>
+<text x="196" y="173" text-anchor="end" font-weight="400" fill="#a39c90">cup-rings-dense</text>
+<path d="M210,161 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="173" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="173" text-anchor="end" fill="#a39c90">24 of 24</text>
+<text x="196" y="200" text-anchor="end" font-weight="400" fill="#a39c90">kite-post</text>
+<path d="M210,188 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="200" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="200" text-anchor="end" fill="#a39c90">24 of 24</text>
+<text x="196" y="227" text-anchor="end" font-weight="400" fill="#a39c90">kite-strings</text>
+<path d="M210,215 H733.1 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="747.1" y="227" font-weight="400" fill="#f0ece4">96%</text>
+<text x="876" y="227" text-anchor="end" fill="#a39c90">23 of 24</text>
+<text x="196" y="254" text-anchor="end" font-weight="400" fill="#a39c90">kite-braid</text>
+<path d="M210,242 H710.2 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="724.2" y="254" font-weight="400" fill="#f0ece4">92%</text>
+<text x="876" y="254" text-anchor="end" fill="#a39c90">22 of 24</text>
+<text x="24" y="294" font-size="14" font-weight="600" fill="#f0ece4">Text</text>
+<text x="196" y="321" text-anchor="end" font-weight="400" fill="#a39c90">facing-sides</text>
+<path d="M210,309 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="321" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="321" text-anchor="end" fill="#a39c90">6 of 6</text>
+<text x="196" y="348" text-anchor="end" font-weight="400" fill="#a39c90">rolled-socks</text>
+<path d="M210,336 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="348" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="348" text-anchor="end" fill="#a39c90">6 of 6</text>
+<text x="196" y="375" text-anchor="end" font-weight="400" fill="#a39c90">short-wall</text>
+<path d="M210,363 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="375" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="375" text-anchor="end" fill="#a39c90">6 of 6</text>
+<text x="196" y="402" text-anchor="end" font-weight="400" fill="#a39c90">two-answers</text>
+<path d="M210,390 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="402" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="402" text-anchor="end" fill="#a39c90">6 of 6</text>
+<text x="196" y="429" text-anchor="end" font-weight="400" fill="#a39c90">void-step</text>
+<path d="M210,417 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="429" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="429" text-anchor="end" fill="#a39c90">5 of 5</text>
+<text x="24" y="469" font-size="14" font-weight="600" fill="#f0ece4">Real photos</text>
+<text x="196" y="496" text-anchor="end" font-weight="400" fill="#a39c90">nested-spoons</text>
+<path d="M210,484 H756.0 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="770.0" y="496" font-weight="400" fill="#f0ece4">100%</text>
+<text x="876" y="496" text-anchor="end" fill="#a39c90">24 of 24</text>
+<text x="196" y="523" text-anchor="end" font-weight="400" fill="#a39c90">hidden-cutlery</text>
+<path d="M210,511 H641.4 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="655.4" y="523" font-weight="400" fill="#f0ece4">79%</text>
+<text x="876" y="523" text-anchor="end" fill="#a39c90">19 of 24</text>
+<text x="196" y="550" text-anchor="end" font-weight="400" fill="#a39c90">fork-heap</text>
+<path d="M210,538 H572.7 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#6f7b89"/>
+<text x="586.7" y="550" font-weight="400" fill="#f0ece4">67%</text>
+<text x="876" y="550" text-anchor="end" fill="#a39c90">4 of 6</text>
+<text x="196" y="577" text-anchor="end" font-weight="600" fill="#f0ece4">stacked-cutlery</text>
+<path d="M210,565 H358.8 q4,0 4,4 v6 q0,4 -4,4 H210 Z" fill="#f08a3c"/>
+<text x="372.8" y="577" font-weight="600" fill="#f0ece4">28%</text>
+<text x="876" y="577" text-anchor="end" fill="#a39c90">5 of 18</text>
+</g>
+</svg>
