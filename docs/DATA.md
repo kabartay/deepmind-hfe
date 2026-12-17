@@ -102,7 +102,8 @@ Details not covered above or in PAPER.md:
 - **Images:** Gemini and OpenAI get the raw bytes; Anthropic gets a Lanczos resize only above 3.6 MB or
   8,000 px. Our `hfe26/adapters/images.py` does the same. 2 of the 316 image prompts use two images.
 - **Agreement with the paper:** Spearman 0.98 across the 16 leaderboard models. Claude Opus 5.5 scores
-  70.0% here against 63.0% in the paper, mostly from fewer refusals (0.18% against 1.62%).
+  70.0% here against 63.0% in the paper, from fewer refusals (0.18% against 1.62%) and sampling
+  variance.
 - **Humans:** lowest subcategory accuracy is Logical Deduction (59.4%), across 315 candidate seeds.
 
 ## Model access from this machine (2026-12-06)

@@ -18,6 +18,16 @@ domain      candidate.py (family, prompts, answers, 20 categories), metrics.py (
             family pass^4, fail rule), lint.py (criteria and rejection checks), report.py (draws, tallies)
 ```
 
+## Scripts
+
+`scripts/` sits outside the layers and makes the images; it calls no model.
+
+| Module | Role |
+|---|---|
+| `scripts/draw.py`, `scripts/drawings/` | scripted drawings with the answer key by construction (D11) |
+| `scripts/import_photo.py` | owner's photos: upright, metadata removed, resized |
+| `scripts/fetch_refs.sh` | download the public split and the Kaggle pages (local only) |
+
 ## Ports
 
 | Port | Adapter | Fake in tests |

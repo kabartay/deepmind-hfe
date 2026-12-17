@@ -78,8 +78,9 @@ Median human solve time on retained seeds: 1.0 minute (2.4). Single-rater accura
   stacked almost exactly on top of each other (DESIGN D12).
 - **Text and clean drawings were solved.** This fits Table A3: reasoning effort fixes text tasks,
   and clean drawings leave nothing hidden.
-- **Errors were near misses** (4.6): the models answered 3 for 4 forks and 1 for 2 forks.
-- **Gap against the paper's method:** the organisers ran 4 human raters per seed (2.4). We ran none, so
+- **Errors were near misses** (4.6): the models answered 3 for 4 forks, and 1 or 3
+  for 2 forks.
+- **Gap against the paper's method:** the organisers ran 4 human raters per seed (2.4). We recorded none, so
   Relatability rests on the photos alone.
 - **Evaluation:** the paper samples 6 rollouts per prompt (3.3). The competition's official run gives
   each model 4 attempts.

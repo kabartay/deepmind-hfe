@@ -23,8 +23,8 @@ committed). Forum rulings: [FORUM.md](FORUM.md).
 | Data | Competition data CC-BY-4.0, but use is limited to the competition and Kaggle forums; no redistribution | Rules B.4 |
 | Originality | Submission must be own original work, infringing nothing | Rules C.14 |
 
-**Account status (2026-12-06): not entered** (`userHasEntered False`). The owner must join on the
-competition page and accept the rules before submitting.
+**Account status:** joined 2026-12-06; 2 tasks submitted and selected as finals 2026-12-15. Submissions are
+closed, judging has started, and selected tasks are announced in early 2027 ([FORUM.md](FORUM.md)).
 
 ## The four criteria (every submission must meet all four)
 

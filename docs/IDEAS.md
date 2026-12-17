@@ -2,11 +2,20 @@
 
 Directions for candidate families, grouped by the failure mode they target. Each idea names the skill,
 why models plausibly fail, and how the 4 variants change surface details. Status moves to a candidate
-id once drafted. Priority order: A2, C3, A1, B1, then the rest. Private: never post these publicly (CLAUDE.md).
+id once drafted. Private: never post these publicly (CLAUDE.md).
 
 Sources of the failure modes: the organisers' examples and rejection list (COMPETITION.md), the
 announcement (visual perception drives 74% of errors) and the public split's category mix (DATA.md). No
 idea copies a public-split prompt or an organiser example.
+
+## What worked (2026-12-15)
+
+- **Worked:** A1 with real photos where one object hides another; the closer the stacking, the more models
+  failed. Both finals come from here.
+- **Solved:** every drawn family (A1, A2, C3, B1) and every text family (including B2, C1, C2).
+- **If we do this again:** start from real photos with occlusion, add a second skill, and get the human
+  check done before the last day.
+- **Untried:** A3, A4, A5, D1, D2, and the photo variant of C1.
 
 ## Ranking rule
 

@@ -48,7 +48,8 @@ key by hand.
 ```
 
 Removes every metadata field (GPS, camera, time), applies the EXIF rotation, caps the longest side at
-2400 px and writes JPEG quality 90. The answer key is the owner's own count, written before screening.
+2400 px (`--max-side N` to change) and writes JPEG quality 90. HEIC files need macOS (`sips`). Look at the
+result before screening. The answer key is the owner's own count, written before screening.
 
 ## Local screen (model proxy; ask the owner first, CLAUDE.md)
 
@@ -83,7 +84,13 @@ Options: `--models <set|slug,slug>` (default `sandbox`; any slug from `kaggle be
 `--prompts`, `--draws`, `--effort none|low|medium|high|default`. It renders `runs/remote/hfe26-<id>.py`,
 pushes it (private; a re-push makes a new version), runs it with `--wait`, downloads to
 `runs/remote/download/` and writes `runs/<stamp>-<id>-kaggle/` like a local screen. Never run
-`kaggle benchmarks tasks publish`. Manual steps if something breaks:
+`kaggle benchmarks tasks publish`.
+
+**Quota:** a 403 "max estimated cost ... exceeds your available quota" is an error, not a model failure, and
+it can hit the judge call too (2026-12-07). Run one family at a time. After a refusal, probe with one call
+(`--prompts seed --draws 1 --models claude-sonnet-5-5-default`), then rerun only the refused models.
+
+Manual steps if something breaks:
 
 ```bash
 kaggle benchmarks tasks status hfe26-<id>

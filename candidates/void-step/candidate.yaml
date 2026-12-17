@@ -9,8 +9,8 @@ tags:
 notes: |
   IDEAS C2: one move is only intended, then abandoned; later moves carry the container the object
   was going to go into. Answer is where the object stayed.
-  Result (run 20261207T145207Z-void-step-kaggle, remote, seed only, effort high, 2 draws): 2/2 graded correct (Hydrogen); Sonnet and Sol 4 errors (quota). No wrong answer; dropped.
-  Rerun after the quota recovered (20261207T160838Z-void-step-kaggle and 20261207T161051Z-void-step-kaggle): Sonnet and Sol 5/5 correct; all three models 7/7.
+  Result (run 20261207T145207Z-void-step-kaggle, remote, seed only, effort high, 2 draws): nothing graded; Sonnet and Sol refused (quota), and so was the judge for Hydrogen's 2 answers, which read as correct.
+  Rerun after the quota recovered (20261207T160838Z-void-step-kaggle and 20261207T161051Z-void-step-kaggle): Sonnet and Sol 5/5 correct. Dropped.
 prompts:
 - name: seed
   text: Sara's keys were in her jacket pocket. She was about to move them to her handbag when the doorbell rang,

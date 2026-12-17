@@ -15,10 +15,12 @@ included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (
 
 ## Competition essentials
 
+- **Status: submitted, in judging.** Both finals were selected on 2026-12-15; submissions are closed and
+  selected tasks are announced in early 2027. Outcome and lessons: `docs/DESIGN.md` section 5.
 - The entry is **tasks, not code**: short text or image prompts that adults solve in 1-2 minutes without
   tools but frontier models get wrong. They are written, tested and submitted in the Kaggle sandbox
   ("Submit a task" on the benchmark page), which runs Gemini 4 Hydrogen, Claude Sonnet 5.5 and GPT-6.2 Sol.
-- Final deadline **2026-12-15 23:59 UTC**. Each participant selects **2 final tasks**; only those are
+- The deadline was **2026-12-15 23:59 UTC**. Each participant selected **2 final tasks**; only those are
   judged, on Relatability, Fundamental logic, Reproducibility and Uniqueness. "Models failed 3/3" helps
   iteration but is not the selection criterion.
 - Team size 1. Prize: swag (USD 50k in total) for authors of winning tasks and a named credit in a Google

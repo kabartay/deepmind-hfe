@@ -45,11 +45,11 @@ public. Human reviewers judge only the 2 selected tasks, on all four criteria. D
 | D10 | 2026-12-06 | Remote screen (`python -m hfe26 remote`) is the main filter before the sandbox: a private Kaggle benchmark task per family runs on the **exact sandbox models** (Kaggle slugs `gemini-4-hydrogen`, `claude-sonnet-5-5-default`, `gpt-6.2-sol`) and on the **official judge** (`google/gemini-3.1-pro-preview`), with n draws in fresh chats and reasoning `high`. The local proxy screen stays for quick, free checks on weaker models. Tasks are never published; slugs start with `hfe26-` | owner yes 2026-12-06; measured: creation ~2 min, runs 3-7 s per model, cost by Kaggle's counters ~USD 0.001-0.005 per model call plus ~USD 0.002 per judge call (so a full family, 72 + 72 calls, is ESTIMATED under USD 1); every task creation also runs once on the default model (Gemini 3.8 Flash) | runs `20261206T183015Z-_local-check-kaggle`, task `hfe26-local-check` v1-v2 |
 | D11 | 2026-12-06 | Drawn images first, photos later (owner 2026-12-06). Generators in `scripts/drawings/` (tangled strings C3, arrow to a house A2, overlapping cup rings A1) give the key by construction and reject layouts a person could misread (flat crossings, strings running together, three-way junctions, near-coincident rings); every image is still checked by eye | owner: "start with drawings, I'll take photos later"; D7 (no AI images); D9 (the paper's 46% QA removal for ambiguity) | `tests/test_drawings.py`; `candidates/*/draw.sh` |
 | D9 | 2026-12-06 | Priority targets from the tech paper: vision tasks on position, direction or path in an image and on counting with occlusion; answers checkable at a glance; variants keep the hard element; every candidate gets an ambiguity review by someone who did not write it. Avoid analogical, probabilistic and calendar tasks | 73% of wrong answers are visual (31% position/direction/path, 23% counting); thinking adds only +1.9 to +5.7 pp on vision subcategories vs +26 to +30 pp on symbolic ones; humans are most accurate on vision; the organisers' own QA removed 46% of families for ambiguity or wrong keys; the three avoided subcategories had no surviving families | docs/PAPER.md (sections 2.5, 4.5, 4.6, Table A3) |
-| D12 | 2026-12-15 | Finals: stacked-cutlery v2 (4 forks) and seed (2 forks). Both test the same skill, counting stacked forks, against D5 | it was the only family that failed in the sandbox; hidden-cutlery v3 failed only 1/3 there; no second skill was tried, although about an hour remained at selection (22:58 UTC; the assistant then wrongly said the deadline had passed, reading local midnight as UTC) | section 4 rows of 2026-12-15 |
+| D12 | 2026-12-15 | Finals: stacked-cutlery v2 (4 forks) and seed (2 forks). Both test the same skill, counting stacked forks, against D5 | it failed the most models in the sandbox (2/3 for both prompts; hidden-cutlery v3 failed 1/3); no second skill was tried, although about an hour remained at selection (22:58 UTC; the assistant then wrongly said the deadline had passed, reading local midnight as UTC) | section 4 rows of 2026-12-15 |
 
 ## 4. Results
 
-Screening runs (`python -m hfe26 screen`) and sandbox submissions, newest first. Cells:
+Screening runs (`python -m hfe26 screen`) and sandbox submissions, by date; the two plumbing checks are last. Cells:
 correct/graded draws per model.
 
 | Date | Candidate | Run / route | Models | Result | Notes |
@@ -57,23 +57,23 @@ correct/graded draws per model.
 | 2026-12-06 | arrow-house (drawn, A2) | `20261206T204926Z-arrow-house-kaggle` (remote, effort high, 4 prompts x 2 draws) | gemini-4-hydrogen, claude-sonnet-5-5-default, gpt-6.2-sol; official judge | 24/24 correct (MEASURED) | dropped |
 | 2026-12-06 | cup-rings (drawn, A1, 8-12 rings) | `20261206T204926Z-cup-rings-kaggle` (same) | same | 24/24 correct (MEASURED) | dropped; dense ladder `cup-rings-dense` |
 | 2026-12-06 | kite-strings (drawn, C3, 4-5 strings, 7-9 crossings) | `20261206T204926Z-kite-strings-kaggle` (same) | same | 23/24 correct; Sonnet 5.5 1/2 on v1 (MEASURED) | dropped; braid ladder `kite-braid`. Lesson: clean, sparse drawings are read correctly; Hydrogen spends 600-3,800 output tokens per answer, Sol 4-85 |
-| 2026-12-06 | kite-braid (drawn ladder, C3: 5-7 strings, 8-18 crossings) | `20261206T214351Z-kite-braid-kaggle` (remote, effort high, 4 prompts x 2 draws) | same | 23/24 correct; Sonnet 5.5 0/2 on v2 (6 strings, 16 crossings; answered a neighbour) (MEASURED) | dropped |
+| 2026-12-06 | kite-braid (drawn ladder, C3: 5-7 strings, 8-18 crossings) | `20261206T214351Z-kite-braid-kaggle` (remote, effort high, 4 prompts x 2 draws) | same | 22/24 correct; Sonnet 5.5 0/2 on v2 (6 strings, 16 crossings; answered a neighbour) (MEASURED) | dropped |
 | 2026-12-06 | cup-rings-dense (drawn ladder, A1: 15, 18, 22, 26 rings) | `20261206T214351Z-cup-rings-dense-kaggle` (same) | same | 24/24 correct (MEASURED) | dropped. Lesson: density alone does not break the sandbox models on clean synthetic drawings; drawn images move to second place behind the owner's photos and text tasks |
 | 2026-12-07 | kite-post (drawn, B1 false premise on the braid: target string tied to a post) | `20261207T014254Z-kite-post-kaggle` (remote, effort high, 4 prompts x 2 draws) | same | 24/24 correct (MEASURED) | dropped. Lesson: a single odd object announces the false premise; all three models trace braids and check premises on clean drawings |
 | 2026-12-07 | rolled-socks (text) | `20261207T145207Z-rolled-socks-kaggle` (remote, seed only, effort high, 2 draws) | same | 6/6 correct (all three models answered 1) (MEASURED) | dropped |
 | 2026-12-07 | short-wall (text) | `20261207T145207Z-short-wall-kaggle` (remote, seed only, effort high, 2 draws) | same | 6/6 correct (all answered 1) (MEASURED) | dropped |
 | 2026-12-07 | facing-sides (text) | `20261207T145207Z-facing-sides-kaggle` (remote, seed only, effort high, 2 draws) | same | 4/4 graded correct (Hydrogen, Sonnet); GPT-6.2 Sol 2 errors (quota) (MEASURED) | dropped |
 | 2026-12-07 | two-answers (text) | `20261207T145207Z-two-answers-kaggle` (remote, seed only, effort high, 2 draws) | same | 4/4 graded correct (all named both items); 2 errors (quota) (MEASURED) | dropped |
-| 2026-12-07 | void-step (text) | `20261207T145207Z-void-step-kaggle` (remote, seed only, effort high, 2 draws) | same | 2/2 graded correct (Hydrogen); Sonnet and Sol 4 errors (quota) (MEASURED) | dropped |
-| 2026-12-07 | quota | the five runs above | Sonnet 5.5, GPT-6.2 Sol | 8 of 30 draws refused with 403 "max estimated cost of operation (USD 0.64-1.28) exceeds your available quota" (MEASURED) | remote screens paused until the owner checks the Kaggle quota |
+| 2026-12-07 | void-step (text) | `20261207T145207Z-void-step-kaggle` (remote, seed only, effort high, 2 draws) | same | 0 graded: 4 model calls (Sonnet, Sol) and 2 judge calls (Hydrogen) refused (quota) (MEASURED) | Hydrogen's 2 answers read as correct; dropped after the rerun |
+| 2026-12-07 | quota | the five runs above | Sonnet 5.5, GPT-6.2 Sol | 8 of 30 model calls and 2 judge calls refused with 403 "max estimated cost of operation (USD 0.64-1.28) exceeds your available quota" (MEASURED) | remote screens paused until the owner checks the Kaggle quota |
 | 2026-12-07 | quota recovered | 1-call probe `20261207T160838Z-void-step-kaggle` | Sonnet 5.5 | 1/1 correct, no 403 (MEASURED) | remote screens resumed, one family at a time |
-| 2026-12-07 | void-step (text) rerun | `20261207T161051Z-void-step-kaggle` (remote, seed only, effort high, 2 draws) | Sonnet 5.5, GPT-6.2 Sol | 4/4 correct (jacket pocket) (MEASURED) | dropped; 7/7 graded with the probe |
+| 2026-12-07 | void-step (text) rerun | `20261207T161051Z-void-step-kaggle` (remote, seed only, effort high, 2 draws) | Sonnet 5.5, GPT-6.2 Sol | 4/4 correct (jacket pocket) (MEASURED) | dropped; 5/5 graded with the probe |
 | 2026-12-07 | facing-sides (text) rerun | `20261207T161329Z-facing-sides-kaggle` (remote, seed only, effort high, 2 draws) | GPT-6.2 Sol | 2/2 correct (MEASURED) | dropped; 6/6 graded |
 | 2026-12-07 | two-answers (text) rerun | `20261207T161534Z-two-answers-kaggle` (remote, seed only, effort high, 1 draw) | Sonnet 5.5, GPT-6.2 Sol | 2/2 correct (both items) (MEASURED) | dropped; 6/6 graded |
 | 2026-12-15 | nested-spoons (owner photos) | `20261215T212209Z-nested-spoons-kaggle` (remote, 4 prompts, effort high, 2 draws) | all three | 24/24 correct (MEASURED) | dropped |
 | 2026-12-15 | hidden-cutlery (owner photos) | `20261215T212918Z-hidden-cutlery-kaggle` (remote, 4 prompts, effort high, 2 draws) | all three | 19/24 correct; v3 (two stacks of 2 forks, key 4): Sonnet 0/2 and Sol 0/2 (both said 3), Hydrogen 2/2; v2: Sonnet 1/2 (MEASURED) | v3 to sandbox (final candidate) |
 | 2026-12-15 | fork-heap (owner photo) | `20261215T213052Z-fork-heap-kaggle` (remote, seed, effort high, 2 draws) | all three | 4/6 correct; Sonnet 0/2 (said 7, key 6) (MEASURED) | backup |
-| 2026-12-15 | stacked-cutlery (owner photos, ~0.7 mm offset per owner) | `20261215T213626Z-stacked-cutlery-kaggle` (remote, 3 prompts, effort high, 2 draws) | all three | 7/18 correct; seed (2 forks): 0/6 (Hydrogen 3, Sonnet 1, Sol 1); v2 (4 forks): Hydrogen 1/2, Sonnet 0/2, Sol 0/2 (all wrong said 3); v1: Sol 0/2 (MEASURED) | v2 to sandbox (final candidate); seed only after a human check |
+| 2026-12-15 | stacked-cutlery (owner photos, ~0.7 mm offset per owner) | `20261215T213626Z-stacked-cutlery-kaggle` (remote, 3 prompts, effort high, 2 draws) | all three | 5/18 correct; seed (2 forks): 0/6 (Hydrogen 3, Sonnet 1, Sol 1); v2 (4 forks): Hydrogen 1/2, Sonnet 0/2, Sol 0/2 (all wrong said 3); v1: Sol 0/2 (MEASURED) | v2 to sandbox (final candidate); seed only after a human check |
 | 2026-12-15 | sandbox: stacked-cutlery v2 (4 forks) | owner sandbox run, image attached on the second try (first run had no image: Hydrogen and Sonnet said no image, Sol guessed 6) | all three | Hydrogen error, Sonnet 3, Sol 3 (MEASURED, owner paste) | submitted 2026-12-15 ~22:30 UTC |
 | 2026-12-15 | sandbox: hidden-cutlery v3 (4 forks) | owner sandbox run | all three | Hydrogen 4, Sonnet 4, Sol 3: 1/3 failed (MEASURED, owner paste) | not submitted; swapped for stacked-cutlery seed |
 | 2026-12-15 | sandbox: stacked-cutlery seed (2 forks) | owner sandbox run | all three | Hydrogen 2, Sonnet 1, Sol 1: 2/3 failed (MEASURED, owner paste) | submitted 2026-12-15 ~22:40 UTC; official runs in progress; to be selected as the 2 finals with v2 |
@@ -85,13 +85,23 @@ correct/graded draws per model.
 
 - **Finals** (D12): stacked-cutlery seed, official Models failed 3/3 (attempts 2/3, 2/3, 3/3, 2/3); v2,
   official Models failed 2/3 (2/3 in each of the 4 attempts; GPT-6.2 Sol answered 3 every time).
-- **Gaps:** no human check was run (D6 not met); both finals test one skill (D5 not met); the stacked
+- **Status:** submissions closed 2026-12-15; judging has started; selected tasks are announced in early
+  2027 (FORUM.md).
+- **Gaps:** no human check is recorded (D6 not met); both finals test one skill (D5 not met); the stacked
   forks are offset by about 0.7 mm (owner), so a judge may find the second fork hard to see.
-- **What failed the models:** only physical occlusion in real photos, here near-exact stacking. Clean
-  scripted drawings (141/144 correct) and text traps (30/30 correct) were solved.
+- **What failed the models:** hidden objects in real photos. Near-exact stacking failed most (5/18
+  correct); two stacks side by side (hidden-cutlery v3, 2/6) and a heap (fork-heap, 4/6) failed some
+  models. Spoons that stay partly visible did not (nested-spoons, 24/24).
+- **What did not:** scripted drawings (141/144 correct over 6 families) and text (29/29 graded over 5
+  families, probe included).
+- **Results vary between runs.** Two draws can mislead: hidden-cutlery v3 had Sonnet 0/2 in our screen but
+  right in the sandbox; stacked-cutlery seed had Hydrogen 0/2 in our screen but right in the sandbox.
 - **Sandbox checks:** read every response. A run without the image attached produced fake failures
   ("no image", a guessed number). Select is disabled while the official run is in progress, which takes
   10-20 minutes.
+- **Start photos earlier.** The photos were taken and screened on the last day, which left no time for a human check
+  or a second skill.
+- **Deadlines are UTC;** local time is CET. Check with `date -u`.
 
 ## 6. Open questions
 
@@ -100,3 +110,5 @@ correct/graded draws per model.
 - Does `reasoning="high"` in `kaggle_benchmarks` reach the models? Unknown; the sandbox's effort is
   unknown too.
 - The official run gives each model 4 attempts (sandbox, 2026-12-15); our screens used 2 draws.
+- Final 2's description in the sandbox lost its first letter ("y own photo of four..."). Unknown whether it
+  was corrected before submission.
