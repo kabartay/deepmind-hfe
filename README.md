@@ -60,6 +60,7 @@ Full record, failures included: [docs/DESIGN.md](docs/DESIGN.md).
 ## How a task gets made
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f7efe0", "primaryBorderColor": "#a87a30", "primaryTextColor": "#1f1a14", "lineColor": "#8b96a3", "edgeLabelBackground": "#f7efe0", "tertiaryTextColor": "#1f1a14"}}}%%
 flowchart LR
     A["Idea<br/>one weak spot"] --> B["Task family<br/>photos, drawings or text"]
     B --> C["Lint<br/>contest rules"]
@@ -68,11 +69,13 @@ flowchart LR
     D -- "some fail" --> E["Kaggle sandbox<br/>2 families"]
     D -. "backup" .-> H["Not submitted<br/>1 family"]
     E --> F(["2 final tasks<br/>1 family"])
+    F ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
 
     classDef final fill:#cf9d45,stroke:#7d5a24,color:#1f1a14
     classDef drop fill:#8b96a3,stroke:#665f55,color:#1f1a14
     class F final
     class X,H drop
+    style Z fill:none,stroke:none
 ```
 
 1. **Idea:** start from a known weak spot ([docs/IDEAS.md](docs/IDEAS.md)) and write up to four versions.
@@ -99,10 +102,13 @@ Running a screen needs a Kaggle account and uses its model quota. All commands:
 ## Code
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f7efe0", "primaryBorderColor": "#a87a30", "primaryTextColor": "#1f1a14", "lineColor": "#8b96a3", "edgeLabelBackground": "#f7efe0", "tertiaryTextColor": "#1f1a14"}}}%%
 flowchart LR
     I["<b>interfaces</b><br/>command line, wiring"] --> A["<b>adapters</b><br/>Kaggle, model proxy, judge, files"]
     A --> P["<b>application</b><br/>screening, ports"]
     P --> D["<b>domain</b><br/>tasks, metrics, lint rules"]
+    D ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    style Z fill:none,stroke:none
 ```
 
 Each layer imports only inward, and a test enforces it ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
