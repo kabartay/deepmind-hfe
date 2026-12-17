@@ -27,6 +27,7 @@ Outcome, gaps and lessons: [docs/DESIGN.md](docs/DESIGN.md) section 5.
 | Families screened | 11 drawn and text (all solved, dropped); 4 photo (stacked cutlery fails) |
 | Tests | 77 |
 | Deadline | 2026-12-15 23:59 UTC, passed |
+| Judging | started; selected tasks announced in early 2027 |
 
 ## How a task gets made
 

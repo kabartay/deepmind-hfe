@@ -9,6 +9,7 @@ participants' posts are claims. Quote only what is needed.
 
 | Date | Thread | What it settles | Where we use it |
 |---|---|---|---|
+| read 2026-12-17 | **Thank You & Results Announcement Timeline** (pasted by the owner; post date and thread id not recorded) | Submissions are closed and judging has started. "Selected tasks will be announced in early 2027 and eligible for Swag." | README.md status |
 | 2026-12-04 | **Award Clarification** (764953, Ashley Oldacre) | "swag (up to $50k in total) for all authors of winning submissions AND will cite them by name in an upcoming Google Blog Post. Winning submissions may also be included in a future HFE dataset on Kaggle." | COMPETITION.md prize row |
 | 2026-12-04 | **Silent change to HFE landing page** (764798), staff reply | The landing page moved from "cited on the upcoming research paper" to "contributor acknowledgment on Kaggle"; staff point to the award post above | Prize expectations: no paper credit |
 | ~2026-12-02 | **Target publication venue** (762818), Beat Weichsler for the HFE team | "we plan to acknowledge contributors whose tasks are selected for a future version of HFE. We currently have no plans for a new publication ... the existing technical paper remains the main reference." Format of acknowledgement not finalised | Same |
