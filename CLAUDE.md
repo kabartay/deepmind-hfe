@@ -28,11 +28,8 @@ included), `docs/IDEAS.md` (idea backlog by failure mode), `docs/PIPELINES.md` (
 
 ## Confidentiality (contamination)
 
-- Candidate prompts, images and answers never leave this private repository and the Kaggle sandbox: no
-  forum, Discord, public repo, public notebook, gist, blog or chat outside this session. Public talk is
-  limited to general failure patterns.
-- The GitHub repo `kabartay/deepmind-hfe` stays **private**. It must never be made public while
-  `candidates/` (or its history) holds real candidates.
+- The repository is **public** since 2026-12-17 (owner's decision after submissions closed, DESIGN D13).
+  Everything committed is visible: no credentials, personal data or competition data.
 - `data/` (public split) and `refs/` (Kaggle pages, forum copies) are local only. The rules (B.4) forbid
   redistributing competition data; quote only short excerpts in docs.
 - Never copy or lightly reword a public-split prompt, an organiser example or a viral prompt

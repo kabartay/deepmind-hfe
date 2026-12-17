@@ -2,7 +2,7 @@
 
 Directions for candidate families, grouped by the failure mode they target. Each idea names the skill,
 why models plausibly fail, and how the 4 variants change surface details. Status moves to a candidate
-id once drafted. Private: never post these publicly (CLAUDE.md).
+id once drafted.
 
 Sources of the failure modes: the organisers' examples and rejection list (COMPETITION.md), the
 announcement (visual perception drives 74% of errors) and the public split's category mix (DATA.md). No

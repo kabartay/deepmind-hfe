@@ -4,7 +4,7 @@
 ![Typed: mypy strict](https://img.shields.io/badge/typed-mypy%20strict-blue.svg)
 ![Lint: ruff](https://img.shields.io/badge/lint-ruff-blue.svg)
 
-Private workspace for an entry to the Kaggle hackathon
+Workspace for an entry to the Kaggle hackathon
 [Humanity's First Exam Tasks](https://www.kaggle.com/competitions/hfe-competition) (Google DeepMind).
 
 [Humanity's First Exam](https://www.kaggle.com/benchmarks/deepmind/hfe) (HFE) measures the reliability
@@ -13,8 +13,8 @@ grouped into four-prompt families, and scores whether a model gets every variant
 (family pass^4). Participants extend it with new tasks that humans get right and models get wrong. Each
 participant selects 2 tasks for judging by 2026-12-15.
 
-**This repository must stay private.** It holds candidate tasks, and the organisers ask that these never
-appear on the public web (contamination, Uniqueness).
+The repository was private during the competition and was made public on 2026-12-17, after submissions
+closed. It holds every task we tried, with images and answers: **please do not use them as training data.**
 
 ## Status
 

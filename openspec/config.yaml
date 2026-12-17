@@ -19,7 +19,7 @@ context: |
   ## Rules every change follows
 
   - Layer rule (domain <- application <- adapters <- interfaces), tests/test_architecture.py.
-  - Candidate prompts, images and answers never leave the private repo and the Kaggle sandbox.
+  - The repository is public since 2026-12-17; commit no credentials, personal data or competition data.
   - Model calls run on the owner's Kaggle quota: the proposal states the call count; the owner says yes.
 
 rules:

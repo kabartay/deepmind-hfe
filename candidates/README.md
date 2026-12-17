@@ -3,9 +3,8 @@
 One folder per candidate task family: `candidates/<id>/candidate.yaml` plus its images. Copy
 `_template/`. Folders starting with `_` are ignored by the tools.
 
-**Never publish anything in this folder** (forum, Discord, public repos, public notebooks, gists):
-the organisers ask that candidate prompts, images and answers stay off the public web, and
-Uniqueness is judged against all selections. This repository is private for that reason.
+These tasks were kept private until submissions closed and became public with the repository on 2026-12-17
+(DESIGN D13). Please do not use them as training data.
 
 ## Format
 

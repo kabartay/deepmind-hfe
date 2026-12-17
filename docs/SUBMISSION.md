@@ -18,4 +18,4 @@ Everything here happens in the owner's browser; nothing is automated.
    Done 2026-12-15 (D12).
 6. **Record** each sandbox result in the candidate's `notes` and in docs/DESIGN.md section 4.
 
-After the deadline the repository stays private: selected tasks may enter a future HFE dataset.
+The repository is public since 2026-12-17 (DESIGN D13). Selected tasks may enter a future HFE dataset.
